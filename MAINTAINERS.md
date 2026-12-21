@@ -1,0 +1,23 @@
+# Maintainers
+
+| Role | GitHub | Country / area |
+|---|---|---|
+| Lead maintainer (Owner) | @seezrr | Overall project |
+| Backup owner | @TBD | Overall project |
+| 🇳🇬 Nigeria lead | @TBD | `countries/ng` |
+| 🇰🇪 Kenya lead | @TBD | `countries/ke` |
+| 🇿🇦 South Africa lead | @TBD | `countries/za` |
+| 🇧🇼 Botswana lead | @TBD | `countries/bw` |
+
+## Responsibilities
+
+- Review PRs for your area within 3 days
+- Triage new issues: add labels, close duplicates, flag `good first issue`
+- Keep your country's spec accurate and sourced
+- Welcome newcomers
+
+## Decision making
+
+- **Small decisions** (a fix, a doc change): one maintainer's approval.
+- **Bigger decisions** (stack choice, adding a country, changing the API): proposed in Discussions, open for at least 5 days, then decided by the maintainers. Silence after 5 days counts as agreement.
+- Disagreements that don't resolve go to a simple majority vote of maintainers.
