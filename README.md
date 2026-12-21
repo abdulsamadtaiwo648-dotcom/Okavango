@@ -1,8 +1,8 @@
-# PROJECT_NAME
+# okavango
 
 **Plug in once. Verify identities and track payments across Africa.**
 
-PROJECT_NAME is an open-source toolkit that puts one clean interface in front of the messy, country-by-country plumbing of **KYC / ID verification** and **cross-border payments** in Africa. Every developer currently spends months working out the same ID formats, provider APIs and compliance rules from scratch, country by country. We'd rather do that work once, together, in the open.
+okavango is an open-source toolkit that puts one clean interface in front of the messy, country-by-country plumbing of **KYC / ID verification** and **cross-border payments** in Africa. Every developer currently spends months working out the same ID formats, provider APIs and compliance rules from scratch, country by country. We'd rather do that work once, together, in the open.
 
 > Born in the **AI Lounge Africa** community. Built by Africans, for anyone building on African rails.
 
