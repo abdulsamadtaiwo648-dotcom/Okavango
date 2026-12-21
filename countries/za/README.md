@@ -62,7 +62,7 @@ In alphabetical order. A listing is not a recommendation.
 
 **RTC is ending.** PayInc has scheduled it to close in [March 2027][payinc-2025], and PASA says PayShap [will replace it][pasa-2025]. Check the date before you build on RTC.
 
-**Neighbouring countries are moving to TCIB.** Low-value transfers between South Africa, Eswatini, Lesotho and Namibia must stop using SADC-RTGS by 31 March 2027 ([Reserve Bank report][nps-report]).
+**Neighbouring countries are moving to TCIB.** Low-value transfers between South Africa, Eswatini, Lesotho and Namibia must stop using SADC-RTGS by 31 March 2027 and use TCIB from 1 April 2027 ([Reserve Bank directive][cma-directive], [report][nps-report]). The Governor's newer plan, from [October 2026][sarb-tcib], is to move qualifying payments under R100 000 to TCIB by the end of April 2027. Check which date applies before you build.
 
 **Who makes the rules changed in 2026.** The Payments Association of South Africa (PASA) lost its role as the payment system's management body. Its functions moved to the Reserve Bank and PayInc (formerly BankservAfrica), finishing on 2 September 2026 ([Reserve Bank][psmb]). Older guides may be out of date.
 
@@ -88,7 +88,7 @@ This points to the law. It is not legal advice. Section numbers are from [POPIA]
 - What is digit 11 for refugees and permanent residents? Regulation 3 lists only 0 and 1, while the tax number note adds 2.
 - Two-digit years are ambiguous: `26` could be 1926 or 2026. A validator needs a rule.
 - Is RTC still closing in March 2027?
-- Which countries can send and receive through TCIB today, and up to what amount?
+- Which countries can send and receive through TCIB today? Is R100 000 TCIB's limit, or only the line for which payments move?
 - How long is refugee status valid? The [2020 regulations][refugee-regs] say four years, but the [government help page][asylum] still says two.
 - Have the [draft identification regulations of May 2026][draft], which cover digital ID, been made final?
 
@@ -139,4 +139,6 @@ This points to the law. It is not legal advice. Section numbers are from [POPIA]
 [fica-22]: https://www.acts.co.za/financial-intelligence-centre-act-2001/22__obligation_to_keep_customer_
 [fica-22a]: https://www.acts.co.za/financial-intelligence-centre-act-2001/22a__obligation_to_keep_transa
 [fica-23]: https://www.acts.co.za/financial-intelligence-centre-act-2001/23__period_for_which_records_must_be_kept
+[sarb-tcib]: https://www.resbank.co.za/en/home/publications/publication-detail-pages/speeches/speeches-by-governors/2026/kganyago-payments-conference
+[cma-directive]: https://www.gov.za/sites/default/files/gcis_document/202504/52435gon3106.pdf
 [draft]: https://www.gov.za/sites/default/files/gcis_document/202605/54610-rg11991gon7428.pdf
