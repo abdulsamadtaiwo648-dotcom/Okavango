@@ -3,10 +3,10 @@
 | Role | GitHub | Country / area |
 |---|---|---|
 | Lead maintainer (Owner) | @phensteve | Overall project |
-| Backup owner | @phensteve | Overall project |
+| Backup owner | @phensteve,@ccarrott | Overall project |
 | 🇳🇬 Nigeria lead | @phensteve | `countries/ng` |
 | 🇰🇪 Kenya lead | @#TBD | `countries/ke` |
-| 🇿🇦 South Africa lead | @#TBD | `countries/za` |
+| 🇿🇦 South Africa lead | @ccarrott | `countries/za` |
 | 🇧🇼 Botswana lead | @T#BD | `countries/bw` |
 
 ## Responsibilities
