@@ -1,4 +1,4 @@
-# Contributing to PROJECT_NAME
+# Contributing to okavango
 
 Thanks for helping. This project only works if many people across many countries each own a small piece, so every contribution counts, code or not.
 
@@ -25,9 +25,9 @@ Thanks for helping. This project only works if many people across many countries
 
 ```bash
 # Fork on GitHub first (top-right "Fork" button), then:
-git clone https://github.com/<your-username>/PROJECT_NAME.git
-cd PROJECT_NAME
-git remote add upstream https://github.com/ORG_NAME/PROJECT_NAME.git
+git clone https://github.com/<your-username>/Okavango.git
+cd Okavango
+git remote add upstream https://github.com/okavang0/Okavango.git
 ```
 
 ### 2. Create a branch

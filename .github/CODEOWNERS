@@ -1,0 +1,9 @@
+# Default owner until country teams exist (see MAINTAINERS.md).
+# Replace @seezrr with the country teams once they are created.
+* @seezrr
+/countries/ng/ @seezrr
+/countries/ke/ @seezrr
+/countries/za/ @seezrr
+/countries/bw/ @seezrr
+/.github/ @seezrr
+/SECURITY.md @seezrr

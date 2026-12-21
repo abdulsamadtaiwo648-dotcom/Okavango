@@ -1,6 +1,6 @@
 # Security Policy
 
-PROJECT_NAME touches identity verification and payments, so security issues matter more here than in most projects. Thank you for reporting them responsibly.
+okavango touches identity verification and payments, so security issues matter more here than in most projects. Thank you for reporting them responsibly.
 
 ## Reporting a vulnerability
 
