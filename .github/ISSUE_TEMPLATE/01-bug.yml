@@ -1,0 +1,71 @@
+name: 🐛 Bug report
+description: Something isn't working as expected.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! ⚠️ **Do not paste real ID numbers, BVNs, phone numbers or documents**, not even your own. Use fake values.
+        Security problem? Don't file it here. Follow SECURITY.md instead.
+  - type: dropdown
+    id: country
+    attributes:
+      label: Country
+      options:
+        - Nigeria (ng)
+        - Kenya (ke)
+        - South Africa (za)
+        - Botswana (bw)
+        - Not country-specific
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - KYC / ID verification
+        - Payments
+        - Compliance docs
+        - Tooling / CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug. What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Call ...
+        2. With fake input ...
+        3. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: Remove any keys or personal data first.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: e.g. v0.1.0 or a commit hash
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this isn't a duplicate.
+          required: true
+        - label: This report contains no real personal data or secrets.
+          required: true
