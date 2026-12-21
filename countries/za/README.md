@@ -18,14 +18,15 @@ Sources were checked on 2026-12-21. PayInc's 2025 report did not open for our sc
 | Driving licence card | Driving licence testing centres | Not found | Not found | [gov.za][licence] |
 | Income tax reference number | South African Revenue Service | 10 digits, starting with 0, 1, 2, 3 or 9 | Yes, modulus 10: double digits 1, 3, 5, 7 and 9 | [Tax number note][oecd], [tax authority spec][sars-spec] |
 
-† Only in South Africa's tax number note, which the OECD publishes with the South African Revenue Service as its contact. We found no Home Affairs source for it.
+† Only in South Africa's [tax number note][oecd], which the OECD publishes with the South African Revenue Service as its contact. We found no Home Affairs source for it.
 
-**The 13 digits of an identity number**
+**The 13 digits of an identity number** ([regulation 3][reg3], unless marked †)
 
 | Digits | Meaning |
 |---|---|
 | 1–6 | Date of birth, `YYMMDD` |
-| 7–10 | Gender and serial number. 5000–9999 is male, 0000–4999 is female † |
+| 7 | Gender. 0–4 is female, 5–9 is male. The [tax number note][oecd] gives the same split |
+| 8–10 | Serial number |
 | 11 | Citizenship. 0 = South African citizen, 1 = not a citizen. The tax number note reads 1 as permanent resident and adds 2 = refugee † |
 | 12 | Normally 8, or 9 when a day's numbers run out |
 | 13 | Check digit. The regulation calls it a "control figure" and the [tax number note][oecd] names the Luhn algorithm. The [tax authority spec][sars-spec] calls its steps a "modulus 13 check", but they give the same digit as Luhn |
@@ -67,7 +68,7 @@ In alphabetical order. A listing is not a recommendation.
 
 ## 4. Compliance
 
-This points to the law. It is not legal advice.
+This points to the law. It is not legal advice. Section numbers are from [POPIA][popia], unless marked FICA.
 
 - **Data protection law:** Protection of Personal Information Act 4 of 2013 (POPIA). Most of it applies from [1 July 2020][popia-dates]. Its regulations were [amended on 17 April 2025][popia-regs], so check the current version.
 - **Regulator:** [Information Regulator][regulator]
