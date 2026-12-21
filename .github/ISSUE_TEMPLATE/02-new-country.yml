@@ -1,0 +1,60 @@
+name: 🌍 New country / ID type
+description: Propose adding a country, or a new ID type or payment rail for an existing country.
+title: "[Country]: "
+labels: ["country-request", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every fact here needs a **source link**, preferably the official issuer, regulator or provider docs.
+        ⚠️ Don't include real ID numbers. Describe the *format* only.
+  - type: input
+    id: country
+    attributes:
+      label: Country and ISO code
+      placeholder: e.g. Ghana (gh)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - A whole new country
+        - A new ID type for an existing country
+        - A new payment rail for an existing country
+    validations:
+      required: true
+  - type: textarea
+    id: id-types
+    attributes:
+      label: ID types / payment rails
+      description: For each, give the name, issuer, format (length, characters, checksum if any) and a source link.
+      placeholder: |
+        - Name:
+          Issuer:
+          Format:
+          Source:
+    validations:
+      required: true
+  - type: textarea
+    id: providers
+    attributes:
+      label: Known verification or payment providers
+      description: Who offers APIs for this? Do they have a sandbox? Link their docs.
+  - type: textarea
+    id: regulation
+    attributes:
+      label: Data protection / regulation notes
+      description: Which law or regulator governs this data? Link the official source.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help build it?
+      options:
+        - Yes, I can research it
+        - Yes, I can code it
+        - Yes, both
+        - No, just suggesting
+    validations:
+      required: true

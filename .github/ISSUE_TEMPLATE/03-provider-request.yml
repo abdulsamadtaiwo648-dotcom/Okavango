@@ -1,0 +1,51 @@
+name: 🔌 Provider integration request
+description: Suggest a KYC or payment provider we should build an adapter for.
+title: "[Provider]: "
+labels: ["provider-request", "needs-triage"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to API documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: countries
+    attributes:
+      label: Countries it covers (that we support)
+      options:
+        - label: Nigeria (ng)
+        - label: Kenya (ke)
+        - label: South Africa (za)
+        - label: Botswana (bw)
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - KYC / ID verification
+        - Payments / payouts
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: sandbox
+    attributes:
+      label: Does it offer a free sandbox / test mode?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this provider?
+      description: Coverage, pricing, reliability, developer experience…
