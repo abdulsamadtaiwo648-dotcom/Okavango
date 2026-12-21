@@ -1,0 +1,31 @@
+name: Repo guards
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No template placeholders outside the setup guide
+        run: |
+          if grep -rnE 'PROJECT_NAME|ORG_NAME' --exclude-dir=.git --exclude=SETUP-GUIDE.md --exclude=repo-guards.yml .; then
+            echo '::error::Template placeholder found. Replace PROJECT_NAME/ORG_NAME with the real project name.'
+            exit 1
+          fi
+      - name: No obvious secrets or real ID numbers
+        run: |
+          if grep -rnE '(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' --exclude-dir=.git --exclude=repo-guards.yml .; then
+            echo '::error::Possible secret found. Remove it and rotate the credential.'
+            exit 1
+          fi
+          if grep -rnE '\b[0-9]{11}\b' --exclude-dir=.git --exclude=repo-guards.yml --include='*.md' --include='*.json' --include='*.yml' --include='*.yaml' . | grep -vE '00000000000|11111111111|12345678901'; then
+            echo '::error::11-digit number found. Real NIN/BVN/phone numbers must never be committed; use clearly fake values.'
+            exit 1
+          fi
