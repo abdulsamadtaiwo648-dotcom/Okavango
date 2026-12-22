@@ -71,7 +71,7 @@ In alphabetical order. A listing is not a recommendation.
 This points to the law. It is not legal advice. Section numbers are from [POPIA][popia], unless marked FICA.
 
 - **Data protection law:** Protection of Personal Information Act 4 of 2013 (POPIA). Most of it applies from [1 July 2020][popia-dates]. Its regulations were [amended on 17 April 2025][popia-regs], so check the current version.
-- **Regulator:** [Information Regulator][regulator]
+- **Regulator:** [Information Regulator][regulator], set up by [section 39 of POPIA][popia]
 - **Consent requirements:** consent must be voluntary, specific and informed (s1), you must be able to prove it, and it can be withdrawn (s11(2)). It is one of six lawful grounds, next to a contract, a legal duty and others (s11(1)).
 - **Data retention rules:** no longer than necessary, with some exceptions, then destroy, delete or de-identify (s14). Banks and money transfer providers must keep identity and transaction records for at least five years (FICA [s22][fica-22], [s22A][fica-22a] and [s23][fica-23]).
 - **Special cases:**
