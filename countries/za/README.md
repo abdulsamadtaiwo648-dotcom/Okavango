@@ -5,7 +5,7 @@
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 
-Sources were checked on 2026-12-21. The tax authority spec, passport zone, asylum file number and temporary certificate were checked on 2026-12-22. PayInc's 2025 report did not open for our script, so we read its text in a search engine's copy. Please check it in a browser.
+Sources were checked on 2026-12-21. The tax authority spec, passport zone, asylum file number, temporary certificate and section 4 were checked on 2026-12-22. PayInc's 2025 report did not open for our script, so we read its text in a search engine's copy. Please check it in a browser.
 
 ## 1. ID types
 
@@ -75,19 +75,42 @@ In alphabetical order. A listing is not a recommendation.
 
 ## 4. Compliance
 
-This points to the law. It is not legal advice. Section numbers are from [POPIA][popia], unless marked FICA.
+This is a sourced overview, not legal advice. Section numbers are from [POPIA][popia], unless marked FICA.
 
 - **Data protection law:** Protection of Personal Information Act 4 of 2013 (POPIA). Most of it applies from [1 July 2020][popia-dates]. Its regulations were [amended on 17 April 2025][popia-regs], so check the current version.
 - **Regulator:** [Information Regulator][regulator], set up by [section 39 of POPIA][popia]
-- **Consent requirements:** consent must be voluntary, specific and informed (s1), you must be able to prove it, and it can be withdrawn (s11(2)). It is one of six lawful grounds, next to a contract, a legal duty and others (s11(1)).
-- **Data retention rules:** no longer than necessary, with some exceptions, then destroy, delete or de-identify (s14). Banks and money transfer providers must keep identity and transaction records for at least five years (FICA [s22][fica-22], [s22A][fica-22a] and [s23][fica-23]).
+- **Consent requirements:** consent is only one of six lawful grounds (s11(1)). You need at least one:
+  1. The person consents. Consent must be voluntary, specific and informed (s1), you must be able to prove it, and it can be withdrawn (s11(2)).
+  2. It is needed for a contract with the person.
+  3. The law requires it of you.
+  4. It protects a legitimate interest of the person.
+  5. A public body needs it for a public law duty.
+  6. It is needed for your legitimate interests, or those of a third party who receives the data.
+
+  People can object to grounds 4 to 6 on reasonable grounds, unless a law provides for the processing (s11(3)).
+- **Data retention rules:** no longer than necessary, with some exceptions, then destroy, delete or de-identify (s14). Accountable institutions (see "Checking identity") must keep identity and transaction records longer (FICA [s22, s22A and s23][fica-2017]). They keep them for at least five years from:
+  - the end of the business relationship, for client records
+  - the date of the transaction, for transaction records
+  - the date of the report, for anything reported to the Financial Intelligence Centre under s29
+- **Retention may become seven years:** a [bill][fica-bill] changes all three periods from five years to seven. Parliament [sent it to the President on 9 December 2026][fica-bill-status]. It starts on a date the President sets. We found no signature by 22 December 2026, so five years is still the rule.
 - **Special cases:**
   - Biometric data is prohibited unless an exception applies, such as consent (s26, s27 and s33). So is children's data (s34 and s35).
   - Using a unique identifier for a new purpose *and* to link it with other organisations' data needs the Regulator's permission first (s57). The Regulator lists identity numbers and bank account numbers as [examples][prior].
-  - Sending personal data abroad is allowed only on listed conditions (s72).
-  - After a breach, tell the Regulator and the people affected as soon as reasonably possible, with limited exceptions (s22).
-- **Checking identity:** banks and money transfer providers are "accountable institutions" under the Financial Intelligence Centre Act 38 of 2001 (FICA). They must establish and verify a client's identity ([s21][fica-21]).
-- **Sources:** [POPIA][popia], [FICA][fica]. The FICA copy is the one on the regulator's site, headed as amended up to 2017. The section links go to a reprint, which shows no change to those sections after 2017. FICA was [changed again in 2022][fica-2022], so check the current text.
+  - A decision with legal or substantial effects may not rest only on automated processing that profiles a person. There are exceptions, such as a contract with safeguards (s71). We don't know whether an identity check counts as profiling.
+- **Sending personal data abroad:** allowed only if one of these is true (s72):
+  1. A law, binding corporate rules or a binding agreement gives the data adequate protection where it goes, including if it is passed on to another country.
+  2. The person consents.
+  3. It is needed for a contract with the person, or for steps they asked for before one.
+  4. It is needed for a contract with someone else that is in the person's interest.
+  5. It benefits the person, you can't reasonably get consent, and they would likely give it.
+
+  Biometric, other special or children's data going to a country without adequate protection also needs the Regulator's permission first (s57(1)(d)).
+- **Processing data for someone else:** if you do this under a contract or mandate, and not under their direct authority, you are an "operator" (s1). The organisation you work for must have a written contract with you that covers security (s19 and s21). If you have reason to believe someone got unauthorised access, tell that organisation immediately (s21).
+- **After a breach:** tell the Regulator and the people affected as soon as reasonably possible, with limited exceptions (s22). Since 1 April 2025, reports to the Regulator go through its [online portal][popia-faq]. The Regulator says to report every breach, whatever the risk.
+- **Information officer:** every organisation must [register one with the Regulator][popia-faq].
+- **Checking identity:** the Financial Intelligence Centre Act 38 of 2001 (FICA) lists "accountable institutions". They must establish and verify a client's identity ([s21(1)][fica-2017]). The [list in force since 19 December 2022][fica-list] includes banks, credit providers, money or value transfer providers, and crypto services that act for clients. Read the full list before deciding you are not on it.
+- **Who enforces FICA:** the Financial Intelligence Centre receives reports. Supervisors differ by type of institution. The Prudential Authority supervises banks. It and the Reserve Bank's Financial Surveillance Department are both listed for money or value transfer providers ([Schedule 2][fica-list]).
+- **Sources:** [POPIA][popia], [FICA][fica]. The FICA copy is the one on the regulator's site, headed as amended up to 2017. The section links go to Act 1 of 2017, which set the current wording. It is an amending act, so words in square brackets were removed. [Three later acts][fica-history] changed FICA, but not s21, s22, s22A or s23: [Act 19 of 2020][act-19], [Act 22 of 2022][act-22] and [Act 23 of 2022][act-23].
 
 ## 5. Open questions
 
@@ -97,6 +120,9 @@ This points to the law. It is not legal advice. Section numbers are from [POPIA]
 - Is RTC still closing in March 2027?
 - Which countries can send and receive through TCIB today? Is R100 000 TCIB's limit, or only the line for which payments move?
 - How long is refugee status valid? The [2020 regulations][refugee-regs] say four years, but the [government help page][asylum] still says two.
+- Has the [bill that raises FICA records to seven years][fica-bill] been signed, and when does it start?
+- Has the Regulator published final guidance on sending data abroad (s72)? We found none.
+- Do the health information regulations reported in March 2026 affect identity checks? We could not open the official text.
 - Have the [draft identification regulations of May 2026][draft], which cover digital ID, been made final?
 
 [act]: https://www.gov.za/sites/default/files/gcis_document/201409/a68-97.pdf
@@ -134,7 +160,15 @@ This points to the law. It is not legal advice. Section numbers are from [POPIA]
 [regulator]: https://inforegulator.org.za/
 [prior]: https://inforegulator.org.za/wp-content/uploads/2020/07/Revised-Guidance-Note-on-applications-for-Prior-Authorisation-adopted-by-Members-30-Jan14.pdf
 [fica]: https://www.fic.gov.za/wp-content/uploads/2023/10/Financial-Intelligence-Centre-Act-2001-Act-38-of-2001.pdf
-[fica-2022]: https://www.fic.gov.za/about/
+[fica-2017]: https://www.treasury.gov.za/Legislation/acts/2017/FIC%20Amendment%20Act%201%20of%202017.pdf
+[fica-list]: https://www.gov.za/sites/default/files/gcis_document/202211/47596gon2800.pdf
+[fica-history]: https://www.gov.za/documents/financial-intelligence-centre-act
+[fica-bill]: https://pmg.org.za/files/B15B-2026_1.pdf
+[fica-bill-status]: https://www.parliament.gov.za/bill/2330292
+[act-19]: https://www.gov.za/sites/default/files/gcis_document/202106/44651gon324.pdf
+[act-22]: https://www.treasury.gov.za/public/47815%2029-12%20Anti-MoneyLaunderingAct22of2022.pdf
+[act-23]: https://www.gov.za/sites/default/files/gcis_document/202212/47803-protectionofconstidemocracyagainstterroristrelatedactivamendmentact-232022.pdf
+[popia-faq]: https://inforegulator.org.za/popia/
 [sars-spec]: https://www.sars.gov.za/wp-content/uploads/Docs/PAYE/BRS/SARS_PAYE_BRS-PAYE-Employer-Reconciliation_V25-3-0.pdf
 [payshap-sb]: https://www.standardbank.co.za/southafrica/personal/products-and-services/ways-to-bank/innovative-payment-solutions/payshap
 [payshap-absa]: https://www.absa.co.za/self-service/digital-banking-services/payshap/
@@ -145,10 +179,6 @@ This points to the law. It is not legal advice. Section numbers are from [POPIA]
 [refugee-regs]: https://www.gov.za/sites/default/files/gcis_document/202001/42932rg11024gon1707.pdf
 [payinc-2025]: https://businessreports.payinc.co.za/pdf/PayInc_Business_Report_2025.pdf
 [pasa-2025]: https://pasa.org.za/wp-content/uploads/2026/06/PASA-Annual-Integrated-Report-2025.pdf
-[fica-21]: https://www.acts.co.za/financial-intelligence-centre-act-2001/21__identification_of_clients_and_other_persons
-[fica-22]: https://www.acts.co.za/financial-intelligence-centre-act-2001/22__obligation_to_keep_customer_
-[fica-22a]: https://www.acts.co.za/financial-intelligence-centre-act-2001/22a__obligation_to_keep_transa
-[fica-23]: https://www.acts.co.za/financial-intelligence-centre-act-2001/23__period_for_which_records_must_be_kept
 [sarb-tcib]: https://www.resbank.co.za/en/home/publications/publication-detail-pages/speeches/speeches-by-governors/2026/kganyago-payments-conference
 [cma-directive]: https://www.gov.za/sites/default/files/gcis_document/202504/52435gon3106.pdf
 [draft]: https://www.gov.za/sites/default/files/gcis_document/202605/54610-rg11991gon7428.pdf
