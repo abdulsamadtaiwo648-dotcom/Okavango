@@ -17,7 +17,7 @@ Use values that satisfy format or regex checks while unmistakably belonging to n
 | Email addresses | `fake_user@example.com` | Use reserved `.example` / `example.com` domains ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)). |
 | Names | `Test User`, `Jane Example` | Avoid real colleagues, public figures, or personal names. |
 | Nigerian NIN / BVN (11 digits) | `00000000000` | Use repeated zeros or clearly synthetic sequences; never copy a real issued number. |
-| Kenyan / SA / BW ID numbers | `00000000`, `0001010000080` | Generate synthetically inside unit tests when a checksum must pass, and document the generator seed. |
+| Kenyan / SA / BW ID numbers | `00000000`, `0000000000000` | Use repeated-digit or incrementing sequences (CI runs `.github/scripts/repo_guards.py` to block realistic IDs); if a checksummed dummy value must be committed, add it to `.github/guard-allowlist.txt`. |
 | Phone numbers | `+2340000000000`, `+254000000000` | Use all-zero subscriber digits or officially reserved test ranges; never use a working number. |
 | API keys / webhook secrets | `fake_test_key_000000`, `whsec_fake_example_only` | Prefix with `fake_` so secret scanners and reviewers immediately recognize them as dummy values. |
 | Documents & selfies | Blank placeholder PNG/SVG with `FAKE TEST` text | Never upload photos of real ID cards, passports, or faces. |
