@@ -1,0 +1,11 @@
+{
+  // Pragmatic defaults matching existing repository docs so CI passes on main
+  // while still catching broken links, heading skips, empty links, and syntax issues.
+  "default": true,
+  "MD013": false, // Line length (prose and tables exceed 80 chars)
+  "MD032": false, // Blanks around lists (matches SETUP-GUIDE.md)
+  "MD036": false, // Emphasis used instead of heading (matches SETUP-GUIDE.md)
+  "MD040": false, // Fenced code language (matches existing templates/guides)
+  "MD041": false, // First line heading (matches .github/pull_request_template.md)
+  "MD060": false  // Table column style (compact pipe spacing)
+}
