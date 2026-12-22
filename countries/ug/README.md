@@ -59,19 +59,49 @@ In alphabetical order. A listing is not a recommendation.
 
 ## 4. Compliance
 
-This points to the law. It is not legal advice. Numbers are from the [Data Protection and Privacy Act, 2019][dppa], unless marked AMLA (the Anti-Money Laundering Act, 2013, as replaced by the [2017 amendment][aml-2017]).
+This is a sourced overview, not legal advice. Numbers are from the [Data Protection and Privacy Act, 2019][dppa] unless marked "regulation" ([Data Protection and Privacy Regulations, 2021][dpr]), AMLA (the Anti-Money Laundering Act, 2013, as replaced by the [2017 amendment][aml-2017]) or AML regulation (the [2023 amendment regulations][aml-regs-2023]). The copies linked are not all on official sites.
 
-- **Data protection law:** Data Protection and Privacy Act, 2019, and the [Data Protection and Privacy Regulations, 2021][dpr] ‡.
-- **Regulator:** the Personal Data Protection Office, under the National Information Technology Authority ‡ ([overview][dlapiper]). Organisations that collect or process personal data must be on the data protection register (section 29).
-- **Consent requirements:** prior consent (section 7(1)), unless an exception applies, such as a legal duty or a contract (section 7(2)).
-- **Data retention rules:** no longer than necessary, unless the law, a lawful purpose, a contract or the person's consent allows it (section 18). Accountable persons must keep identity and transaction records for **at least ten years** (AMLA section 7).
-- **Special cases:**
-  - **Financial information is special personal data**, with health, sexual life, religious or philosophical beliefs and political opinions. Collecting it is prohibited unless an exception applies (section 9).
-  - A child's data needs a parent's or guardian's consent, unless the law requires it or it is for research or statistics (section 8).
-  - Storing or processing data outside Uganda needs a country with protection at least equal to this Act, or the person's consent (section 19).
-  - Report a breach to the regulator immediately. It decides whether you must tell the people affected (section 23).
-- **Checking identity:** accountable persons may not keep anonymous or fictitious accounts, and must identify the customer and beneficial owner and verify them from reliable, independent sources (AMLA section 6).
-- **Sources:** [Data Protection and Privacy Act][dppa], [Anti-Money Laundering (Amendment) Act 2017][aml-2017]. We did not check for amendments to either after these texts.
+### Law and regulators
+
+- **Data protection law:** Data Protection and Privacy Act, 2019, and the [2021 regulations][dpr] (S.I. No. 21 of 2021).
+- **Data protection regulator:** the Personal Data Protection Office, under the National Information Technology Authority ‡ ([overview][dlapiper]).
+- **Anti-money laundering:** the Financial Intelligence Authority ([AMLA][aml-2017]).
+- **Payments:** the Bank of Uganda licenses payment service providers ([oversight framework][bou-frame]).
+- **Registration:** anyone collecting or processing personal data goes on the data protection register (section 29). A registration lasts twelve months; apply to renew at least three months before it ends (regulations 20 and 23).
+- **Data protection officer:** required where processing means large-scale regular monitoring, or the core activity is special personal data (regulation 47(2)).
+
+### Consent and lawful grounds for checking identity
+
+- Get prior consent (section 7(1)), unless an exception applies (section 7(2)). Exceptions include collection authorised or required by law, a legal obligation and a contract with the person.
+- **Financial information is special personal data**, with health, sexual life, religious or philosophical beliefs and political opinions. Collecting it is prohibited unless an exception applies (section 9).
+- A child's data needs a parent's or guardian's consent, unless the law requires it or it is for research or statistics (section 8).
+
+### Identity checks under anti-money laundering rules
+
+These bind "accountable persons" as AMLA defines them.
+
+- No anonymous accounts or accounts in fictitious names (AMLA section 6).
+- Identify and verify the customer from reliable, independent sources when opening a relationship, making a one-off transaction (including a wire transfer), suspecting money laundering or terrorist financing, or doubting earlier data (AML regulation 18(1) and (2)).
+- Verify the customer and beneficial owner before or during the relationship or one-off transaction (AML regulation 18(3)). AMLA section 6 allows later verification on stated conditions.
+- Keep checking: monitor transactions and keep due diligence data current (AML regulation 18(2)).
+- **Capture fingerprints** of all persons for identification and verification (AML regulation 19(6)).
+
+### Retention and deletion
+
+- Keep personal data no longer than necessary, unless the law, a lawful purpose, a contract or the person's consent allows it (section 18).
+- **Accountable persons keep records for at least ten years**, counted from when the identity evidence was obtained, the date of a transaction or correspondence, or the end of the relationship, whichever is later (AMLA section 7).
+- A person may ask you to correct or delete data, including data you no longer have authority to keep. Answer within seven days (regulation 29).
+- Retention periods for other sectors, such as payments or telecoms, were not checked.
+
+### Sending data abroad
+
+- Before processing or storing data outside Uganda, show the Office that the country protects it at least as well as the Act does, **or** that the person consented (section 19, regulation 30(1)).
+- No further transfer to a third country without the person's express consent (regulation 30(2)).
+- **The regulations are not consistent.** Regulation 30 says "or". The undertaking that regulation 16(3) requires with a registration application says adequate protection **and** consent. Ask the Office, or meet both.
+
+### Breaches
+
+Notify the Office immediately, using Form 7 (section 23, regulation 33). The Office decides whether you must tell the people affected (section 23).
 
 ## 5. Open questions
 
@@ -80,7 +110,10 @@ This points to the law. It is not legal advice. Numbers are from the [Data Prote
 - Who issues driving licences day to day, and is there an official page for the licence number?
 - How can a developer verify refugee IDs, and which providers do it?
 - What are the current NIRA prices and onboarding terms for a private company?
-- Have the Anti-Money Laundering Act or the Data Protection and Privacy Act been amended since the texts cited here? Check the current revised editions.
+- Does sending data abroad need adequacy and consent, or either one? Regulation 30 and the registration undertaking differ.
+- Section numbers here follow the Acts as passed. Do the 2023 revised editions renumber them?
+- Has the Data Protection and Privacy Act been amended since 2019? The Anti-Money Laundering Act was also amended [in 2022][aml-2022], in sections this page does not use.
+- What retention rules apply to payment providers and telecoms?
 - Which Ugandan banks and wallets can send and receive through PAPSS?
 - What are the mobile money transaction limits?
 
@@ -111,5 +144,7 @@ This points to the law. It is not legal advice. Numbers are from the [Data Prote
 [cheque]: https://bou.or.ug/uploads/FA_Qs_Reduction_in_interbank_cheque_value_limits_4703e53fa3.pdf
 [dppa]: https://library.health.go.ug/file-download/download/public/1274
 [aml-2017]: https://bills.parliament.ug/attachments/ACT%20-%20THE%20ANTI%20MONEY%20LAUNDERING%20%28%20AMENDMENT%20%29%20ACT%2C2017.pdf
-[dpr]: https://www.scribd.com/document/702384716/Data-Protection-and-Privacy-Regulations-2021
+[dpr]: https://pmlawhub.com/wp-content/uploads/2025/12/Data-Protection-and-Privacy-Regulations-SI-No-21-of-2021-Uganda-1.pdf
+[aml-regs-2023]: https://ugandabankers.org/wp-content/uploads/2024/01/Anti-Money-Laundering-Amendment-Regulations-2023.pdf
+[aml-2022]: https://bills.parliament.ug/attachments/Anti-Money%20Laundering%20(Amendment)%20Act,%202022.pdf
 [dlapiper]: https://www.dlapiperdataprotection.com/guide.pdf?c=UG
