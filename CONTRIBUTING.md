@@ -1,4 +1,4 @@
-# Contributing to PROJECT_NAME
+# Contributing to okavango
 
 Thanks for helping. This project only works if many people across many countries each own a small piece, so every contribution counts, code or not.
 
@@ -25,9 +25,9 @@ Thanks for helping. This project only works if many people across many countries
 
 ```bash
 # Fork on GitHub first (top-right "Fork" button), then:
-git clone https://github.com/<your-username>/PROJECT_NAME.git
-cd PROJECT_NAME
-git remote add upstream https://github.com/ORG_NAME/PROJECT_NAME.git
+git clone https://github.com/<your-username>/Okavango.git
+cd Okavango
+git remote add upstream https://github.com/okavang0/Okavango.git
 ```
 
 ### 2. Create a branch
@@ -83,6 +83,8 @@ These get a PR closed immediately:
 - ❌ Real ID numbers, BVNs, bank account numbers, phone numbers, names, faces or documents, **including your own**
 - ❌ API keys, tokens or passwords
 - ✅ Use obviously fake values (e.g. `00000000000`) or generated test data that passes format checks but belongs to no one
+
+A check runs on every PR and fails on likely API keys, phone numbers and any run of 9 to 19 digits. All-same (`00000000000`) and counting (`12345678901`) digits pass. For any other fake value, add it to `.github/guard-allowlist.txt` in the same PR, so a reviewer sees it. Run the check yourself with `python3 .github/scripts/repo_guards.py`. It can't catch everything, such as names, photos or shorter ID numbers, so check your own work too.
 
 If you accidentally commit something sensitive, tell a maintainer **privately** right away. Deleting it in a new commit is not enough, because it stays in git history.
 

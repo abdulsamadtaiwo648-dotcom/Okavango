@@ -29,7 +29,7 @@ Want your country added? [Open a "New country" issue](../../issues/new/choose).
 4. **A compliance map:** what each country requires (data protection law, retention rules, consent), written for developers, with links to the official sources.
 
 ```text
-your app ──► PROJECT_NAME (one interface)
+your app ──► okavango (one interface)
                  ├── countries/ng ──► NG providers
                  ├── countries/ke ──► KE providers
                  ├── countries/za ──► ZA providers
@@ -40,7 +40,7 @@ your app ──► PROJECT_NAME (one interface)
 
 ## What this is *not*
 
-- **Not a data store.** PROJECT_NAME never keeps anyone's ID numbers or personal data.
+- **Not a data store.** okavango never keeps anyone's ID numbers or personal data.
 - **Not legal advice.** The compliance map points you to official sources; it doesn't replace a lawyer.
 - **Not a provider.** We wrap existing licensed providers; we don't replace them.
 

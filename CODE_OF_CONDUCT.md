@@ -1,6 +1,6 @@
 # Code of Conduct
 
-PROJECT_NAME brings together people from many countries, languages and backgrounds. We want everyone, whether a first-time contributor or a seasoned engineer, to feel safe and welcome here.
+okavango brings together people from many countries, languages and backgrounds. We want everyone, whether a first-time contributor or a seasoned engineer, to feel safe and welcome here.
 
 ## What we expect
 

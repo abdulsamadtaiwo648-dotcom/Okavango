@@ -1,0 +1,19 @@
+name: Repo guards
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the guards
+        run: python3 -m unittest discover -s .github/scripts
+      - name: No placeholders, secrets or real-looking ID and phone numbers
+        run: python3 .github/scripts/repo_guards.py
