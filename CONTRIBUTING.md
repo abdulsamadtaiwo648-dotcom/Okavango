@@ -68,7 +68,7 @@ chore: add lint workflow
 
 - `main` is protected: nothing lands without a PR and **1 approving review**.
 - `CODEOWNERS` automatically requests reviews from the right country team.
-- We **squash-merge**, so your PR becomes one clean commit.
+- We **commit-and-merge**, so your PR is traceable and intact.
 - Reviewers aim to respond within **3 days**. Ping in the PR if it has been longer.
 - Be kind in reviews. Critique the code, not the person.
 
