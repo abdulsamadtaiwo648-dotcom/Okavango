@@ -11,16 +11,18 @@ Sources were checked on 2026-12-22. A ‡ marks a claim we read only in a search
 
 | ID type | Issuer | Format (length, characters) | Checksum? | Source |
 |---|---|---|---|---|
-| National Identification Number (NIN), on the national ID card | National Identification and Registration Authority (NIRA) | 14 letters and digits (a provider's rule: `^[A-Z0-9]{14}$`, any case). No official source found | Not found | [Smile ID][smile-ug] |
-| National ID card number (separate from the NIN) | NIRA | 9 digits ‡. No official source found | Not found | [Trinsic][trinsic] |
-| Voter number | Electoral register | Not found | Not found | [Dojah voter lookup][dojah-voter] |
-| Refugee registration number | Office of the Prime Minister | 12 digits, the first three for location ‡ (2018 report, may be out of date) | Not found | [World Bank ID4D][id4d] |
-| Passport | Directorate of Citizenship and Immigration Control | Not found | Not found | [Citizenship and Immigration Control Act][ucic] ‡ |
-| Alien identity card | See open questions | Not found | Not found | [Citizenship and Immigration Control Act][ucic] ‡ |
-| Driving permit | Ministry of Works and Transport | Not found | Not found | [World Bank ID4D][id4d] ‡ |
-| Tax Identification Number (TIN) | Uganda Revenue Authority | 10 digits ‡. No official source found | Not found | [Third-party guide][tin-guide] |
+| National Identification Number (NIN), citizens | National Identification and Registration Authority (NIRA) | NIRA decides the form; the law does not set it. A provider accepts 14 letters and digits (`^[A-Z0-9]{14}$`, any case). No official source for the length | Not found | [Act section 68][ropa], [regulation 18(2)][ropa-regs], [Smile ID][smile-ug] |
+| National ID card (card number, separate from the NIN) | NIRA | 9 digits ‡. No official source for the length. Card valid for ten years | Not found | [Regulations 18 and 19, and forms][ropa-regs], [Trinsic][trinsic] |
+| Alien identification number and card | NIRA | NIRA decides the form. Length not found | Not found | [Act sections 72 and 73][ropa], [regulation 18(2)][ropa-regs] |
+| Refugee identification document (carries an identity number) | Commissioner for Refugees | Not found in the regulations. 12 digits, the first three for location ‡ (2018 report) | Not found | [Refugees Regulations, 2010, regulation 42][ref-regs], [World Bank ID4D][id4d] |
+| Passport (each has a serial number) | Passport Control Officer, for the citizenship and immigration board | Not found | Not found | [Citizenship and Immigration Control Act, section 40][ucic], [Passport Regulations, 2004, regulation 10][pass-regs] |
+| Driving licence (formerly "driving permit") | Ministry of Works and Transport | Not found | Not found | [2023 amendment regulations][licence-regs] |
+| Tax Identification Number (TIN) | Uganda Revenue Authority (URA) | 10 digits | Not found | [URA][tin] |
+| Voter number | Electoral Commission | Not found. No official source read | Not found | [Dojah voter lookup][dojah-voter] |
 
-**Do not validate the NIN beyond its length and characters.** A [community library][nin-lib] ‡ describes two letters (`CM` or `CF` for citizens), eight digits, then four letters or digits, but we found no NIRA document that says so.
+**Do not validate the NIN beyond its length and characters.** A [community library][nin-lib] ‡ describes two letters (`CM` or `CF` for citizens), eight digits, then four letters or digits. No official source says so, and the regulations leave the form to NIRA.
+
+**When a number is required.** Government and public service providers must ask for a NIN, alien identification number or the matching card. The [Act, section 66][ropa], names bank accounts, insurance, consumer credit and financial services among those services.
 
 ## 2. Verification providers
 
@@ -73,9 +75,9 @@ This points to the law. It is not legal advice. Numbers are from the [Data Prote
 
 ## 5. Open questions
 
-- What is the official format of the NIN and the card number? Does either have a check digit?
-- What are the formats of passport, driving permit, alien ID, refugee ID and voter numbers?
-- Who issues the alien identity number today? The Act gives it to immigration, and [news reports][alien] ‡ say NIRA began registering foreign residents in 2026.
+- What are the official length and characters of the NIN, alien identification number and card number? Does any have a check digit?
+- What are the formats of passport, driving licence, refugee ID and voter numbers?
+- Who issues driving licences day to day, and is there an official page for the licence number?
 - How can a developer verify refugee IDs, and which providers do it?
 - What are the current NIRA prices and onboarding terms for a private company?
 - Have the Anti-Money Laundering Act or the Data Protection and Privacy Act been amended since the texts cited here? Check the current revised editions.
@@ -88,7 +90,12 @@ This points to the law. It is not legal advice. Numbers are from the [Data Prote
 [nin-lib]: https://docs.rs/uganda-national-identification-number/latest/uganda_national_identification_number/
 [id4d]: https://documents1.worldbank.org/curated/en/921761542144309171/pdf/132011-REVISED-PUBLIC-ID4D-Uganda-Diagnostic-12282018.pdf
 [ucic]: https://www.ngobureau.go.ug/sites/default/files/laws_regulations/2020/12/The%20Uganda%20Citizenship%20and%20Immigration%20Act.pdf
-[tin-guide]: https://www.tubulire.info/en-us/articles/14627633019037
+[pass-regs]: https://demo.immigration.go.ug/sites/default/files/2021-06/Passport-Regulations-2004.pdf
+[ropa]: https://bills.parliament.ug/attachments/Laws%20of%20Uganda%20(Acts)%20-%20THE%20REGISTRATION%20OF%20PERSONS%20ACT,%202015.pdf
+[ropa-regs]: https://www.nira.go.ug/media/2022/08/Registration-of-Persons-SI-2015.pdf
+[ref-regs]: https://www.ecoi.net/en/file/local/1237978/1930_1414507514_544e4f154.pdf
+[licence-regs]: https://works.go.ug/wp-content/uploads/2026/04/Traffic-and-Road-Safety-Driving-Tests-and-Special-Provisions-for-Drivers-of-Public-Service-Vehicles-and-Goods-Vehicles-Amendment-Regulations-2023.pdf
+[tin]: https://ura.go.ug/en/domestic-taxes/tin-application/tin-registration-individual/
 [dojah-nin]: https://docs.dojah.io/api-reference/individual-verification/uganda/nin
 [dojah-voter]: https://docs.dojah.io/api-reference/individual-verification/uganda/voter-id
 [dojah-telco]: https://docs.dojah.io/api-reference/individual-verification/uganda/telco-subscriber
@@ -106,4 +113,3 @@ This points to the law. It is not legal advice. Numbers are from the [Data Prote
 [aml-2017]: https://bills.parliament.ug/attachments/ACT%20-%20THE%20ANTI%20MONEY%20LAUNDERING%20%28%20AMENDMENT%20%29%20ACT%2C2017.pdf
 [dpr]: https://www.scribd.com/document/702384716/Data-Protection-and-Privacy-Regulations-2021
 [dlapiper]: https://www.dlapiperdataprotection.com/guide.pdf?c=UG
-[alien]: https://nilepost.co.ug/news/347306/uganda-rolls-out-alien-registration-as-nira-activates-new-identification-system-for-foreign-residents
