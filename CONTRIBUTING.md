@@ -84,6 +84,8 @@ These get a PR closed immediately:
 - ❌ API keys, tokens or passwords
 - ✅ Use obviously fake values (e.g. `00000000000`) or generated test data that passes format checks but belongs to no one
 
+A check runs on every PR and fails on likely API keys, phone numbers and any run of 9 to 19 digits. All-same (`00000000000`) and counting (`12345678901`) digits pass. For any other fake value, add it to `.github/guard-allowlist.txt` in the same PR, so a reviewer sees it. Run the check yourself with `python3 .github/scripts/repo_guards.py`. It can't catch everything, such as names, photos or shorter ID numbers, so check your own work too.
+
 If you accidentally commit something sensitive, tell a maintainer **privately** right away. Deleting it in a new commit is not enough, because it stays in git history.
 
 ## Issues

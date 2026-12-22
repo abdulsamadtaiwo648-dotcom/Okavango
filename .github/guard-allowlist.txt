@@ -1,0 +1,3 @@
+# Values the repo guards should ignore, one per line, digits only.
+# Only add numbers that are made up and belong to no one, or public reference
+# numbers (e.g. a document number in a source). Never add a real ID or phone number.
