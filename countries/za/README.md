@@ -1,36 +1,144 @@
 # South Africa (`za`)
 
-> **Status:** 🔴 **not started** · 🟡 researching · 🟢 spec done · ✅ validators + adapters shipped
-> **Lead:** @TBD
+> **Status:** 🔴 not started · 🟡 **researching** · 🟢 spec done · ✅ validators + adapters shipped
+> **Lead:** @ccarrott
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
+
+Sources were checked on 2026-12-21. PayInc's 2025 report did not open for our script, so we read its text in a search engine's copy. Please check it in a browser.
 
 ## 1. ID types
 
 | ID type | Issuer | Format (length, characters) | Checksum? | Source |
 |---|---|---|---|---|
-| | | | | |
+| Identity number, on the smart ID card and the green ID book | Department of Home Affairs | 13 digits, `YYMMDD SSSS C A Z` (see below) | Yes, Luhn | [Act 68 of 1997, s7][act], [regulation 3][reg3], [tax number note][oecd], [tax authority spec][sars-spec] |
+| Refugee identity card or document | Department of Home Affairs | Carries an identity number "compiled in the prescribed manner" | Not found | [Refugees Act 130 of 1998, s30][refugees] |
+| Asylum seeker permit (section 22) | Department of Home Affairs | Not found | Not found | [gov.za][asylum] |
+| Passport | Department of Home Affairs | Starts with `A0` (tourist), `M0` (maxi) or `E0` (official) †. Full length not found | Not found | [Tax number note][oecd] |
+| Driving licence card | Driving licence testing centres | Not found | Not found | [gov.za][licence] |
+| Income tax reference number | South African Revenue Service | 10 digits, starting with 0, 1, 2, 3 or 9 | Yes, modulus 10: double digits 1, 3, 5, 7 and 9 | [Tax number note][oecd], [tax authority spec][sars-spec] |
+
+† Only in South Africa's [tax number note][oecd], which the OECD publishes with the South African Revenue Service as its contact. We found no Home Affairs source for it.
+
+**The 13 digits of an identity number** ([regulation 3][reg3], unless marked †)
+
+| Digits | Meaning |
+|---|---|
+| 1–6 | Date of birth, `YYMMDD` |
+| 7 | Gender. 0–4 is female, 5–9 is male. The [tax number note][oecd] gives the same split |
+| 8–10 | Serial number |
+| 11 | Citizenship. 0 = South African citizen, 1 = not a citizen. The tax number note reads 1 as permanent resident and adds 2 = refugee † |
+| 12 | Normally 8, or 9 when a day's numbers run out |
+| 13 | Check digit. The regulation calls it a "control figure" and the [tax number note][oecd] names the Luhn algorithm. The [tax authority spec][sars-spec] calls its steps a "modulus 13 check", but they give the same digit as Luhn |
+
+**The green ID book is being phased out.** Home Affairs plans to stop making it by 31 March 2027 and to stop recognising it by 31 March 2028 ([statement, 4 December 2026][greenbook]).
 
 ## 2. Verification providers
 
+In alphabetical order. A listing is not a recommendation.
+
 | Provider | ID types covered | Sandbox? | Docs |
 |---|---|---|---|
-| | | | |
+| Department of Home Affairs (population register) | Identity number | Not found | [Service][hanis], [fees][fees]: R10 per real-time check, R1 per field in batches, free for the state |
+| Didit | Identity number | Yes, not billed | [API][didit], [sandbox][didit-sandbox] |
+| Dojah | Identity number | Yes, free | [API][dojah], [sandbox][dojah-sandbox] |
+| Incode | ID card, driving licence, passport | Yes, cost not stated | [API][incode], [sandbox address][incode-sandbox] |
+| OmniCheck | Identity number, ID card or book, driving licence barcode | Not stated | [API][omnicheck], [ID checks][omnicheck-id] |
+| Smile ID | Identity number | Yes, cost not stated | [Coverage][smile], [sandbox][smile-sandbox] |
+| VerifyNow | Identity number, smart ID card and driving licence barcodes, passport | Yes, uses no credits | [API][verifynow] |
 
 ## 3. Payment rails
 
 | Rail (bank transfer, mobile money, card…) | Operator | Cross-border? | Docs |
 |---|---|---|---|
-| | | | |
+| PayShap: instant, low value. R3 000 limit at launch in March 2023, [R50 000 from October 2024][payinc-2025], [R5 million from March 2026][pasa-2025]. Banks set their own lower limits, for example [R50 000 at Standard Bank][payshap-sb] | PayInc | No, domestic ([Absa][payshap-absa]) | [Launch statement][payshap], [who runs what][psmb] |
+| Real-time clearing (RTC), **being replaced by PayShap** (see below): within 60 seconds. Up to R5 million on weekdays until 16:00, except public holidays, and R250 000 at other times | PayInc | Not found | [PASA][credit] |
+| EFT credit: in batches, same day to two days, up to R5 million | PayInc | No. Since 30 September 2024, payments to Eswatini, Lesotho and Namibia [count as cross-border][cma] too | [PASA][credit] |
+| Debit orders: EFT debit, Registered Mandate, and DebiCheck, which the payer confirms with their bank | PayInc | No. An account in Eswatini, Lesotho or Namibia must be debited [from an account in that country][cma-pdf] | [PASA][debit] |
+| Cards | Visa, Mastercard, UnionPay and PayInc clear them | Yes | [PASA][cards] |
+| SAMOS: bank settlement, and payments above R5 million | South African Reserve Bank | No, domestic | [Reserve Bank][samos] |
+| SADC-RTGS: settlement between banks in 16 SADC countries, including Botswana, in rand | South African Reserve Bank | Yes | [Reserve Bank][sadc] |
+| TCIB (Transactions Cleared on an Immediate Basis): low-value payments between SADC countries. Countries connected and limits not confirmed | PayInc | Yes | [Reserve Bank report][nps-report] |
+
+**RTC is ending.** PayInc has scheduled it to close in [March 2027][payinc-2025], and PASA says PayShap [will replace it][pasa-2025]. Check the date before you build on RTC.
+
+**Neighbouring countries are moving to TCIB.** Low-value transfers between South Africa, Eswatini, Lesotho and Namibia must stop using SADC-RTGS by 31 March 2027 and use TCIB from 1 April 2027 ([Reserve Bank directive][cma-directive], [report][nps-report]). The Governor's newer plan, from [October 2026][sarb-tcib], is to move qualifying payments under R100 000 to TCIB by the end of April 2027. Check which date applies before you build.
+
+**Who makes the rules changed in 2026.** The Payments Association of South Africa (PASA) lost its role as the payment system's management body. Its functions moved to the Reserve Bank and PayInc (formerly BankservAfrica), finishing on 2 September 2026 ([Reserve Bank][psmb]). Older guides may be out of date.
 
 ## 4. Compliance
 
-- **Data protection law:**
-- **Regulator:**
-- **Consent requirements:**
-- **Data retention rules:**
-- **Sources:**
+This points to the law. It is not legal advice. Section numbers are from [POPIA][popia], unless marked FICA.
+
+- **Data protection law:** Protection of Personal Information Act 4 of 2013 (POPIA). Most of it applies from [1 July 2020][popia-dates]. Its regulations were [amended on 17 April 2025][popia-regs], so check the current version.
+- **Regulator:** [Information Regulator][regulator], set up by [section 39 of POPIA][popia]
+- **Consent requirements:** consent must be voluntary, specific and informed (s1), you must be able to prove it, and it can be withdrawn (s11(2)). It is one of six lawful grounds, next to a contract, a legal duty and others (s11(1)).
+- **Data retention rules:** no longer than necessary, with some exceptions, then destroy, delete or de-identify (s14). Banks and money transfer providers must keep identity and transaction records for at least five years (FICA [s22][fica-22], [s22A][fica-22a] and [s23][fica-23]).
+- **Special cases:**
+  - Biometric data is prohibited unless an exception applies, such as consent (s26, s27 and s33). So is children's data (s34 and s35).
+  - Using a unique identifier for a new purpose *and* to link it with other organisations' data needs the Regulator's permission first (s57). The Regulator lists identity numbers and bank account numbers as [examples][prior].
+  - Sending personal data abroad is allowed only on listed conditions (s72).
+  - After a breach, tell the Regulator and the people affected as soon as reasonably possible, with limited exceptions (s22).
+- **Checking identity:** banks and money transfer providers are "accountable institutions" under the Financial Intelligence Centre Act 38 of 2001 (FICA). They must establish and verify a client's identity ([s21][fica-21]).
+- **Sources:** [POPIA][popia], [FICA][fica]. The FICA copy is the one on the regulator's site, headed as amended up to 2017. The section links go to a reprint, which shows no change to those sections after 2017. FICA was [changed again in 2022][fica-2022], so check the current text.
 
 ## 5. Open questions
 
--
+- What is the full format of passport, driving licence and asylum permit numbers? No official source found.
+- What is digit 11 for refugees and permanent residents? Regulation 3 lists only 0 and 1, while the tax number note adds 2.
+- Two-digit years are ambiguous: `26` could be 1926 or 2026. A validator needs a rule.
+- Is RTC still closing in March 2027?
+- Which countries can send and receive through TCIB today? Is R100 000 TCIB's limit, or only the line for which payments move?
+- How long is refugee status valid? The [2020 regulations][refugee-regs] say four years, but the [government help page][asylum] still says two.
+- Have the [draft identification regulations of May 2026][draft], which cover digital ID, been made final?
+
+[act]: https://www.gov.za/sites/default/files/gcis_document/201409/a68-97.pdf
+[reg3]: https://www.acts.co.za/identification-act-1997/r978_3__identity_number
+[oecd]: https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/South-Africa-TIN.pdf
+[refugees]: https://www.gov.za/sites/default/files/gcis_document/201409/a130-980.pdf
+[asylum]: https://www.gov.za/services/temporary-residence/asylum-seeker-and-refugee-permits
+[licence]: https://www.gov.za/services/driving-licence/apply-driving-licence
+[greenbook]: https://www.dha.gov.za/index.php/statements-speeches/2119-next-phase-smart-id-card-rollout-for-naturalised-citizens-and-permanent-residents
+[hanis]: https://www.gov.za/news/media-statements/home-affairs-launch-world-class-new-identity-verification-service-and-cost
+[fees]: https://www.gov.za/sites/default/files/gcis_document/202506/52893gon6336.pdf
+[didit]: https://docs.didit.me/api-reference/database-validation/south-africa/national-id.md
+[didit-sandbox]: https://docs.didit.me/integration/sandbox-testing
+[dojah]: https://docs.dojah.io/api-reference/individual-verification/south-africa/national-id
+[dojah-sandbox]: https://docs.dojah.io/api-reference/get-started/sandbox-test-data
+[incode]: https://developer.incode.com/general-reference/system-of-record-south-africa.md
+[incode-sandbox]: https://developer.incode.com/ecosystem-workforce/tines
+[omnicheck]: https://www.omnicheck.co.za/developer
+[omnicheck-id]: https://www.omnicheck.co.za/id-verification
+[smile]: https://docs.usesmileid.com/id-coverage/verify-with-id-number/south-africa
+[smile-sandbox]: https://docs.usesmileid.com/developer-resources/essentials/testing-in-sandbox
+[verifynow]: https://www.verifynow.co.za/api-docs
+[payshap]: https://www.resbank.co.za/content/dam/sarb/publications/media-releases/2023/payshap-/Press%20release%20on%20the%20launch%20of%20Payshap%20-%20a%20digital%20payment%20service.pdf
+[psmb]: https://www.resbank.co.za/en/home/what-we-do/payments-and-settlements/psmb
+[credit]: https://pasa.org.za/about-payments/introduction-to-payments/credit-payments/
+[debit]: https://pasa.org.za/about-payments/introduction-to-payments/debit-payments/
+[cards]: https://pasa.org.za/about-payments/introduction-to-payments/card-payments/
+[samos]: https://www.resbank.co.za/en/home/what-we-do/payments-and-settlements/settlement-services
+[sadc]: https://www.resbank.co.za/en/home/what-we-do/payments-and-settlements/SADC-RTGS
+[popia]: https://www.justice.gov.za/legislation/acts/2013-004.pdf
+[popia-dates]: https://www.gov.za/documents/protection-personal-information-act
+[regulator]: https://inforegulator.org.za/
+[prior]: https://inforegulator.org.za/wp-content/uploads/2020/07/Revised-Guidance-Note-on-applications-for-Prior-Authorisation-adopted-by-Members-30-Jan14.pdf
+[fica]: https://www.fic.gov.za/wp-content/uploads/2023/10/Financial-Intelligence-Centre-Act-2001-Act-38-of-2001.pdf
+[fica-2022]: https://www.fic.gov.za/about/
+[sars-spec]: https://www.sars.gov.za/sars_paye_brs-paye-employer-reconciliation_v21-2
+[payshap-sb]: https://www.standardbank.co.za/southafrica/personal/products-and-services/ways-to-bank/innovative-payment-solutions/payshap
+[payshap-absa]: https://www.absa.co.za/self-service/digital-banking-services/payshap/
+[cma]: https://www.resbank.co.za/en/home/publications/publication-detail-pages/media-releases/2024/cma-countries-move-to-regularise-electronic-funds-transfer-payments
+[cma-pdf]: https://www.resbank.co.za/content/dam/sarb/publications/media-releases/2024/cma-digitisation/Common%20Monetary%20Area%20countries%20move%20to%20regularise%20electronic%20funds%20transfer%20payments.pdf
+[nps-report]: https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/regulation-oversight-and-supervision/regulatory-and-oversight-reports/NPS%20Regulatory%20and%20Oversight%20Report%202025-2026.pdf
+[popia-regs]: https://www.justice.gov.za/legislation/notices/2025/20250417-gg52523gon6126-POPIA-Regulations-Amendment.pdf
+[refugee-regs]: https://www.gov.za/sites/default/files/gcis_document/202001/42932rg11024gon1707.pdf
+[payinc-2025]: https://businessreports.payinc.co.za/pdf/PayInc_Business_Report_2025.pdf
+[pasa-2025]: https://pasa.org.za/wp-content/uploads/2026/06/PASA-Annual-Integrated-Report-2025.pdf
+[fica-21]: https://www.acts.co.za/financial-intelligence-centre-act-2001/21__identification_of_clients_and_other_persons
+[fica-22]: https://www.acts.co.za/financial-intelligence-centre-act-2001/22__obligation_to_keep_customer_
+[fica-22a]: https://www.acts.co.za/financial-intelligence-centre-act-2001/22a__obligation_to_keep_transa
+[fica-23]: https://www.acts.co.za/financial-intelligence-centre-act-2001/23__period_for_which_records_must_be_kept
+[sarb-tcib]: https://www.resbank.co.za/en/home/publications/publication-detail-pages/speeches/speeches-by-governors/2026/kganyago-payments-conference
+[cma-directive]: https://www.gov.za/sites/default/files/gcis_document/202504/52435gon3106.pdf
+[draft]: https://www.gov.za/sites/default/files/gcis_document/202605/54610-rg11991gon7428.pdf
