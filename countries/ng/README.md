@@ -1,4 +1,4 @@
-## Nigeria (`ng`)
+# Nigeria (`ng`)
 
 > **Status:** 🔴 not started · 🟡 **researching** · 🟢 spec done · ✅ validators + adapters shipped
 > **Lead:** @phensteve
