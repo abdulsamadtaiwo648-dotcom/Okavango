@@ -11,16 +11,30 @@ Sources were checked on 2026-12-22. A ‡ marks a claim we read only in a search
 
 | ID type | Issuer | Format (length, characters) | Checksum? | Source |
 |---|---|---|---|---|
-| National Identification Number (NIN), citizens | National Identification and Registration Authority (NIRA) | NIRA decides the form; the law does not set it. A provider accepts 14 letters and digits (`^[A-Z0-9]{14}$`, any case). No official source for the length | Not found | [Act section 68][ropa], [regulation 18(2)][ropa-regs], [Smile ID][smile-ug] |
-| National ID card (card number, separate from the NIN) | NIRA | 9 digits ‡. No official source for the length. Card valid for ten years | Not found | [Regulations 18 and 19, and forms][ropa-regs], [Trinsic][trinsic] |
+| National Identification Number (NIN), citizens | National Identification and Registration Authority (NIRA) | NIRA decides the form; the law does not set it. 14 letters and digits (`^[A-Z0-9]{14}$`, any case) in a provider's rule and [contributor reports](#shapes-reported-by-contributors). No official source for the length | Not found | [Act section 68][ropa], [regulation 18(2)][ropa-regs], [Smile ID][smile-ug] |
+| National ID card (card number, separate from the NIN) | NIRA | 9 digits ‡, though one [contributor report](#shapes-reported-by-contributors) differs. No official source for the length. Card valid for ten years | Not found | [Regulations 18 and 19, and forms][ropa-regs], [Trinsic][trinsic] |
 | Alien identification number and card | NIRA | NIRA decides the form. Length not found | Not found | [Act sections 72 and 73][ropa], [regulation 18(2)][ropa-regs] |
 | Refugee identification document (carries an identity number) | Commissioner for Refugees | Not found in the regulations. 12 digits, the first three for location ‡ (2018 report) | Not found | [Refugees Regulations, 2010, regulation 42][ref-regs], [World Bank ID4D][id4d] |
-| Passport (each has a serial number) | Passport Control Officer, for the citizenship and immigration board | Not found | Not found | [Citizenship and Immigration Control Act, section 40][ucic], [Passport Regulations, 2004, regulation 10][pass-regs] |
-| Driving licence (formerly "driving permit") | Ministry of Works and Transport | Not found | Not found | [2023 amendment regulations][licence-regs] |
+| Passport (each has a serial number) | Passport Control Officer, for the citizenship and immigration board | No official source. See [contributor reports](#shapes-reported-by-contributors) | Not found | [Citizenship and Immigration Control Act, section 40][ucic], [Passport Regulations, 2004, regulation 10][pass-regs] |
+| Driving licence (formerly "driving permit") | Ministry of Works and Transport | No official source. See [contributor reports](#shapes-reported-by-contributors) | Not found | [2023 amendment regulations][licence-regs] |
 | Tax Identification Number (TIN) | Uganda Revenue Authority (URA) | 10 digits | Not found | [URA][tin] |
 | Voter number | Electoral Commission | Not found. No official source read | Not found | [Dojah voter lookup][dojah-voter] |
 
-**Do not validate the NIN beyond its length and characters.** A [community library][nin-lib] ‡ describes two letters (`CM` or `CF` for citizens), eight digits, then four letters or digits. No official source says so, and the regulations leave the form to NIRA.
+**Do not validate the NIN beyond its length and characters.** A [community library][nin-lib] ‡ describes two letters (`CM` or `CF` for citizens), eight digits, then four letters or digits. Two of the five NINs reported below have a letter where it expects the eighth digit. No official source sets a layout, and the regulations leave the form to NIRA.
+
+### Shapes reported by contributors
+
+Six people described their own documents on 22 December 2026 through an anonymous form that accepts only `L` (letter) and `9` (digit), so no real number was collected. **This is self-reported and not official.** Six answers cannot establish a format, and nobody checked them against the documents. Five national ID cards were issued before 2025 and one in 2025 or later.
+
+| Item | Reports |
+|---|---|
+| NIN (5 answers) | All 14 characters: `LL99999999LLLL`, `LL9999999L9LLL`, `LL99999999L9LL`, `LL9999999L9L9L`, `LL999999999LLL` (one each) |
+| NIN starts with `CM` or `CF` (6 answers) | 6 yes |
+| Two digits after those letters match the birth year (6 answers) | 5 yes, 1 no |
+| Card number (6 answers) | `999999999` (3); `LL999999999` (1, the card from 2025 or later). Two answers look like mistakes: `LLLL`, and a 14-character shape that resembles a NIN |
+| Card expires ten years after issue (6 answers) | 5 yes, 1 no |
+| Passport number (3 answers) | `L99999999` (2), `L9999999` (1) |
+| Driving licence number (1 answer) | `999999999` |
 
 **When a number is required.** Government and public service providers must ask for a NIN, alien identification number or the matching card. The [Act, section 66][ropa], names bank accounts, insurance, consumer credit and financial services among those services.
 
@@ -106,6 +120,7 @@ Notify the Office immediately, using Form 7 (section 23, regulation 33). The Off
 ## 5. Open questions
 
 - What are the official length and characters of the NIN, alien identification number and card number? Does any have a check digit?
+- Did the card number change on cards issued from 2025? Do older and newer passports differ in length?
 - What are the formats of passport, driving licence, refugee ID and voter numbers?
 - Who issues driving licences day to day, and is there an official page for the licence number?
 - How can a developer verify refugee IDs, and which providers do it?
