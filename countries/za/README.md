@@ -5,20 +5,25 @@
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 
-Sources were checked on 2026-12-21. PayInc's 2025 report did not open for our script, so we read its text in a search engine's copy. Please check it in a browser.
+Sources were checked on 2026-12-21. The tax authority spec, passport zone, asylum file number and temporary certificate were checked on 2026-12-22. PayInc's 2025 report did not open for our script, so we read its text in a search engine's copy. Please check it in a browser.
 
 ## 1. ID types
 
 | ID type | Issuer | Format (length, characters) | Checksum? | Source |
 |---|---|---|---|---|
 | Identity number, on the smart ID card and the green ID book | Department of Home Affairs | 13 digits, `YYMMDD SSSS C A Z` (see below) | Yes, Luhn | [Act 68 of 1997, s7][act], [regulation 3][reg3], [tax number note][oecd], [tax authority spec][sars-spec] |
-| Refugee identity card or document | Department of Home Affairs | Carries an identity number "compiled in the prescribed manner" | Not found | [Refugees Act 130 of 1998, s30][refugees] |
-| Asylum seeker permit (section 22) | Department of Home Affairs | Not found | Not found | [gov.za][asylum] |
-| Passport | Department of Home Affairs | Starts with `A0` (tourist), `M0` (maxi) or `E0` (official) †. Full length not found | Not found | [Tax number note][oecd] |
+| Refugee identity card or document | Department of Home Affairs | 13 digits. The Act says only "compiled in the prescribed manner"; the length is from the tax authority | Yes, the same check digit, says the tax authority ‡ | [Refugees Act 130 of 1998, s30][refugees], [tax authority spec][sars-spec] |
+| Asylum seeker permit (section 22) | Department of Home Affairs | Has a file number. No official format found, so treat it as free text | Not found | [gov.za][asylum], [2020 regulations, Form 5][refugee-regs] |
+| Passport | Department of Home Affairs | Starts with `A0` (tourist), `M0` (maxi) or `E0` (official) †. Full South African format not found. The machine-readable zone holds up to 9 letters and digits | In the machine-readable zone only: it has a check digit for the passport number | [Tax number note][oecd], [ICAO 9303 part 4][icao] |
+| Temporary identity certificate | Department of Home Affairs | The prescribed form shows the holder's identity number. Counts as an identity card while valid, which is two months | Same as the identity number | [Act 68 of 1997, s16][act], [Annexure 8][tic-form], [Home Affairs][dha-id] |
 | Driving licence card | Driving licence testing centres | Not found | Not found | [gov.za][licence] |
 | Income tax reference number | South African Revenue Service | 10 digits, starting with 0, 1, 2, 3 or 9 | Yes, modulus 10: double digits 1, 3, 5, 7 and 9 | [Tax number note][oecd], [tax authority spec][sars-spec] |
 
 † Only in South Africa's [tax number note][oecd], which the OECD publishes with the South African Revenue Service as its contact. We found no Home Affairs source for it.
+
+‡ The [tax authority spec][sars-spec] requires an identity number for refugees, with 13 characters and a valid check digit. That is a rule for tax certificates. We found no Home Affairs source for it.
+
+The links to regulation 3 and Annexure 8 go to a private reprint of the Identification Regulations, 1998. We found no official copy online.
 
 **The 13 digits of an identity number** ([regulation 3][reg3], unless marked †)
 
@@ -30,6 +35,8 @@ Sources were checked on 2026-12-21. PayInc's 2025 report did not open for our sc
 | 11 | Citizenship. 0 = South African citizen, 1 = not a citizen. The tax number note reads 1 as permanent resident and adds 2 = refugee † |
 | 12 | Normally 8, or 9 when a day's numbers run out |
 | 13 | Check digit. The regulation calls it a "control figure" and the [tax number note][oecd] names the Luhn algorithm. The [tax authority spec][sars-spec] calls its steps a "modulus 13 check", but they give the same digit as Luhn |
+
+**Don't reject an identity number on digits 11 or 12 alone.** The [tax authority spec][sars-spec] also has rules for identity numbers ending in 260–269 and 310–319, which don't fit the table above. They sit in a field for people who once held an asylum permit, so we read them as refugee numbers. The spec doesn't say that outright, and we found no second source.
 
 **The green ID book is being phased out.** Home Affairs plans to stop making it by 31 March 2027 and to stop recognising it by 31 March 2028 ([statement, 4 December 2026][greenbook]).
 
@@ -85,7 +92,7 @@ This points to the law. It is not legal advice. Section numbers are from [POPIA]
 ## 5. Open questions
 
 - What is the full format of passport, driving licence and asylum permit numbers? No official source found.
-- What is digit 11 for refugees and permanent residents? Regulation 3 lists only 0 and 1, while the tax number note adds 2.
+- What are digits 11 and 12 for refugees? Regulation 3 allows only 0 or 1, then 8 or 9. The tax number note adds 2 for digit 11, and the tax authority spec has rules for numbers ending in 260–269 and 310–319.
 - Two-digit years are ambiguous: `26` could be 1926 or 2026. A validator needs a rule.
 - Is RTC still closing in March 2027?
 - Which countries can send and receive through TCIB today? Is R100 000 TCIB's limit, or only the line for which payments move?
@@ -97,6 +104,9 @@ This points to the law. It is not legal advice. Section numbers are from [POPIA]
 [oecd]: https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/South-Africa-TIN.pdf
 [refugees]: https://www.gov.za/sites/default/files/gcis_document/201409/a130-980.pdf
 [asylum]: https://www.gov.za/services/temporary-residence/asylum-seeker-and-refugee-permits
+[icao]: https://www.icao.int/sites/default/files/publications/DocSeries/9303_p4_cons_en.pdf
+[tic-form]: https://www.acts.co.za/identification-act-1997/r978_annexure_8__temporary_ide
+[dha-id]: https://www.dha.gov.za/index.php/civic-services/identity-documents
 [licence]: https://www.gov.za/services/driving-licence/apply-driving-licence
 [greenbook]: https://www.dha.gov.za/index.php/statements-speeches/2119-next-phase-smart-id-card-rollout-for-naturalised-citizens-and-permanent-residents
 [hanis]: https://www.gov.za/news/media-statements/home-affairs-launch-world-class-new-identity-verification-service-and-cost
@@ -125,7 +135,7 @@ This points to the law. It is not legal advice. Section numbers are from [POPIA]
 [prior]: https://inforegulator.org.za/wp-content/uploads/2020/07/Revised-Guidance-Note-on-applications-for-Prior-Authorisation-adopted-by-Members-30-Jan14.pdf
 [fica]: https://www.fic.gov.za/wp-content/uploads/2023/10/Financial-Intelligence-Centre-Act-2001-Act-38-of-2001.pdf
 [fica-2022]: https://www.fic.gov.za/about/
-[sars-spec]: https://www.sars.gov.za/sars_paye_brs-paye-employer-reconciliation_v21-2
+[sars-spec]: https://www.sars.gov.za/wp-content/uploads/Docs/PAYE/BRS/SARS_PAYE_BRS-PAYE-Employer-Reconciliation_V25-3-0.pdf
 [payshap-sb]: https://www.standardbank.co.za/southafrica/personal/products-and-services/ways-to-bank/innovative-payment-solutions/payshap
 [payshap-absa]: https://www.absa.co.za/self-service/digital-banking-services/payshap/
 [cma]: https://www.resbank.co.za/en/home/publications/publication-detail-pages/media-releases/2024/cma-countries-move-to-regularise-electronic-funds-transfer-payments
