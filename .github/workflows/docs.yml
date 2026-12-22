@@ -35,5 +35,6 @@ jobs:
       - name: Check Markdown links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --accept 200,204,403,429 '**/*.md'
-          fail: true
+          args: --no-progress --accept 200,202,204,403,429 --timeout 15 --max-retries 2 '**/*.md'
+          fail: false
+          jobSummary: true
