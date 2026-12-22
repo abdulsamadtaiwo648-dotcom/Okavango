@@ -1,7 +1,7 @@
 # Uganda (`ug`)
 
 > **Status:** 🔴 **not started** · 🟡 researching · 🟢 spec done · ✅ validators + adapters shipped
-> **Lead:** @ccarrott
+> **Lead:** @TBD
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 
