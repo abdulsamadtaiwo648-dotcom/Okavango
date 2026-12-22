@@ -1,6 +1,6 @@
 # Kenya (`ke`)
 
-> **Status:** 🟡 researching · 🔴 not started · 🟢 spec done · ✅ validators + adapters shipped
+> **Status:** 🟡 *researching* · 🔴 not started · 🟢 spec done · ✅ validators + adapters shipped
 > **Lead:** TBD
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
