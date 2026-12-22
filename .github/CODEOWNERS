@@ -6,8 +6,13 @@
 # Default: anything without its own line, including countries with no lead yet
 * @phensteve
 
-/countries/ng/ @phensteve
-/countries/za/ @ccarrott @phensteve
+# Country teams
+/countries/ng/ @okavang0/team-nigeria
+/countries/ke/ @okavang0/team-kenya
+/countries/za/ @okavang0/team-south-africa
+/countries/bw/ @okavang0/team-botswana
+/countries/ug/ @okavang0/team-uganda
+/countries/gh/ @okavang0/team-ghana
 
 # Repo rules, CI and security
 /.github/ @phensteve @ccarrott
