@@ -1,9 +1,15 @@
-# Default owner until country teams exist (see MAINTAINERS.md).
-# Replace @seezrr with the country teams once they are created.
-* @seezrr
-/countries/ng/ @seezrr
-/countries/ke/ @seezrr
-/countries/za/ @seezrr
-/countries/bw/ @seezrr
-/.github/ @seezrr
-/SECURITY.md @seezrr
+# GitHub asks these people to review PRs that touch the paths below.
+# Everyone here needs write access to the repo, or GitHub ignores the line.
+# The last matching line wins. Keep this in step with MAINTAINERS.md, and swap
+# in the country teams (e.g. @okavang0/team-kenya) once they exist.
+
+# Default: anything without its own line, including countries with no lead yet
+* @phensteve
+
+/countries/ng/ @phensteve
+/countries/za/ @ccarrott @phensteve
+
+# Repo rules, CI and security
+/.github/ @phensteve @ccarrott
+/SECURITY.md @phensteve @ccarrott
+/MAINTAINERS.md @phensteve @ccarrott

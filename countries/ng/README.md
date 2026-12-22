@@ -1,7 +1,7 @@
 # Nigeria (`ng`)
 
 > **Status:** 🔴 **not started** · 🟡 researching · 🟢 spec done · ✅ validators + adapters shipped
-> **Lead:** @TBD
+> **Lead:** @phensteve
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 
