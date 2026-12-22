@@ -37,11 +37,94 @@ Notes:
 
 ## 4. Compliance
 
-- **Data protection law:**
-- **Regulator:**
-- **Consent requirements:**
-- **Data retention rules:**
-- **Sources:**
+> This is a sourced overview for developers, not legal advice. Check the official
+> texts linked below, and get Nigerian counsel before relying on any of it.
+
+### Data protection law and regulator
+
+- The main law is the **Nigeria Data Protection Act, 2023 (NDP Act)**, in force from
+  12 June 2023. It applies where a controller/processor is domiciled, resident or
+  operating in Nigeria, where processing happens in Nigeria, or where it processes
+  personal data of a data subject in Nigeria (section 2).
+  Source: [NDP Act 2023 (official Gazette PDF, NDPC)](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf),
+  [NDPC FAQs](https://ndpc.gov.ng/faqs/)
+- The regulator is the **Nigeria Data Protection Commission (NDPC)**, established by
+  section 4 of the Act. Source: [NDPC FAQs](https://ndpc.gov.ng/faqs/)
+- The NDPC's **General Application and Implementation Directive (GAID) 2025**
+  (NDPC/NDP Act-GAID/01/2025, issued 20 March 2025, in force 19 September 2025)
+  adds operational detail, including Schedule 5 guidance on cross-border transfers
+  and annual Compliance Audit Returns due before 31 March for controllers in scope.
+  Source: [GAID 2025 (NDPC PDF)](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf),
+  [NDPC FAQs](https://ndpc.gov.ng/faqs/)
+
+### KYC / AML rules and who sets them
+
+- The statute is the **Money Laundering (Prevention and Prohibition) Act 2022**:
+  financial institutions and designated non-financial businesses must identify and
+  verify customers (customer due diligence), keep records, and report suspicious
+  transactions. *(Official Gazette link to be added — confirm the canonical source
+  before merge; do not link a law-firm summary as the primary source.)*
+- For banks and other CBN-supervised institutions, the **Central Bank of Nigeria**
+  sets the operational KYC rules, including tiered KYC. Since the CBN's December
+  2023 circular: an individual **Tier 1** account or wallet must carry a **BVN
+  and/or NIN**; **Tier 2 and Tier 3** accounts/wallets must carry **both BVN and
+  NIN**; onboarding starts by electronically retrieving BVN/NIN records from the
+  NIBSS BVN or NIMC NIN databases.
+  Source: [CBN — BVN page](https://www.cbn.gov.ng/PaymentsSystem/BVN.html)
+- Identity anchors: **BVN** is held in the NIBSS database; **NIN** is issued by
+  NIMC. A verification flow should expect to check against one or both, depending
+  on tier. Source: [CBN — BVN page](https://www.cbn.gov.ng/PaymentsSystem/BVN.html)
+
+### Consent / lawful basis before verifying someone's ID
+
+- Processing personal data needs a lawful basis under **section 25** of the NDP
+  Act — consent is one basis, alongside contract performance, legal obligation,
+  vital interests, public interest/official authority, and legitimate interests.
+  Where you rely on consent, the controller carries the burden of proving it, and
+  consent must be freely given, specific, informed and unambiguous.
+  Source: [NDP Act 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+- Practical read for KYC: regulated institutions often rely on legal obligation
+  (AML/CDD law) rather than consent for the verification itself, but the user must
+  still be told what is collected, why, who receives it, and how long it is kept.
+  *(Mark as interpretation, not a quote — confirm wording with maintainers.)*
+
+### Storing ID data, and for how long
+
+- AML record-keeping floor: transaction records at least **five years after the
+  transaction completes**; customer-identification/account records at least
+  **five years after the business relationship ends** (MLPPA 2022, section 8).
+  Records must be reconstructable and available to competent authorities on
+  request. *(Add official Gazette link before merge, as above.)*
+- Data-protection side: keep personal data no longer than necessary for the
+  purpose it was collected for (NDP Act principles, Part V), subject to the AML
+  retention floor above — so "delete on request" does not override the five-year
+  KYC record duty for regulated institutions.
+  Source: [NDP Act 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+- okavango itself stores no ID numbers or personal data; this section describes
+  what downstream integrators must handle.
+
+### Sending personal data to other countries
+
+- Cross-border transfers are governed by **Part VIII, sections 41–43** of the NDP
+  Act. The controller must ensure an adequate level of protection, via one of:
+  an NDPC **adequacy decision** for the recipient country; an NDPC-approved
+  **Cross-Border Data Transfer Instrument** (e.g. standard contractual clauses,
+  binding corporate rules); or a recognised exception (informed consent after
+  risk disclosure, contract necessity, sole benefit of the data subject, public
+  interest, legal claims, vital interests).
+  Source: [NDPC FAQs](https://ndpc.gov.ng/faqs/), [GAID 2025, Schedule 5](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf)
+- Practical read: hosting Nigerian users' ID data on foreign servers, or sending
+  it to a foreign verification provider, is a cross-border transfer that needs
+  one of the routes above — it is not automatically lawful.
+
+### Open questions for maintainers
+
+1. Canonical official link for the MLPPA 2022 text (Gazette) — needed before merge.
+2. Whether to state tier balance/deposit caps here or leave them to the payment
+   rails section (caps have been revised by circular more than once; cite the
+   current CBN circular if included).
+3. Whether the "legal obligation vs consent" practical read stays, or is cut to
+   keep the section purely descriptive.
 
 ## 5. Open questions
 
