@@ -1,18 +1,18 @@
 # GitHub asks these people to review PRs that touch the paths below.
 # Everyone here needs write access to the repo, or GitHub ignores the line.
-# The last matching line wins. Keep this in step with MAINTAINERS.md, and swap
-# in the country teams (e.g. @okavang0/team-kenya) once they exist.
+# Teams must also be Visible, not Secret. The last matching line wins.
+# Keep this in step with MAINTAINERS.md.
 
-# Default: anything without its own line, including countries with no lead yet
+# Default: anything without its own line
 * @phensteve
 
-# Country teams
-/countries/ng/ @okavang0/team-nigeria
-/countries/ke/ @okavang0/team-kenya
-/countries/za/ @okavang0/team-south-africa
-/countries/bw/ @okavang0/team-botswana
-/countries/ug/ @okavang0/team-uganda
-/countries/gh/ @okavang0/team-ghana
+# Country teams. One approval from anyone on the line is enough.
+/countries/ng/ @okavang0/team-nigeria @phensteve
+/countries/ke/ @okavang0/team-kenya @phensteve
+/countries/za/ @okavang0/team-south-africa @ccarrott @phensteve
+/countries/bw/ @okavang0/team-botswana @phensteve
+/countries/ug/ @okavang0/team-uganda @phensteve
+/countries/gh/ @okavang0/team-ghana @phensteve
 
 # Repo rules, CI and security
 /.github/ @phensteve @ccarrott
