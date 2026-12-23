@@ -13,9 +13,22 @@ Every fact on this page needs a source link. Unsourced lines get the `needs-sour
 
 ## 2. Verification providers
 
+Summary only — signup requirements and solo-developer sandbox access are
+in [docs/providers.md](../../docs/providers.md). In alphabetical order. A
+listing is not a recommendation.
+
 | Provider | ID types covered | Sandbox? | Docs |
-|---|---|---|---|
-| Smile ID | Kenyan National ID; provider says it checks against IPRS | `needs-source` — confirm sandbox coverage and test data with current provider docs | [Supported IDs & Country Capabilities](https://help.usesmileid.com/hc/en-us/articles/52829787612049-Supported-IDs-Country-Capabilities) |
+| --- | --- | --- | --- |
+| Dojah | National ID, passport, KRA PIN | Yes — mock data, never charges wallet; sandbox before compliance | [docs.dojah.io](https://docs.dojah.io/get-started/country-coverage) |
+| Prembly (IdentityPass) | National ID, alien ID, passport, driver's licence, KRA PIN, phone number | Yes — sample data until verified; company email required to sign up | [docs.prembly.com](https://docs.prembly.com/guides/products/verification/kyc) |
+| QoreID / VerifyMe | National ID, passport, alien card | Yes — test environment, unlimited test wallet; test without organisation details | [docs.qoreid.com](https://docs.qoreid.com/docs/kenya-id) |
+| Smile ID | National ID, alien ID, passport, driver's licence, KRA PIN, resident ID and more (IPRS/eCitizen/BRS authorities; full list partly unnamed) | Yes per SDK docs — test identities; solo-dev access not confirmed | [smile.id](https://smile.id/countries/kenya) |
+| Youverify | National ID, alien ID, passport, driver's licence, KRA PIN, phone number, bank account and more | Yes — isolated sandbox, synthetic data; free workspace signup | [doc.youverify.co](https://doc.youverify.co/resources/coverage) |
+
+Payment/payout providers for Kenya (DPO Pay, Flutterwave, IntaSend, Kopo
+Kopo, M-Pesa Daraja, Paystack, Pesapal) are researched in
+[docs/providers.md](../../docs/providers.md); the section 3 rails table
+is still to be filled in a separate PR.
 
 ## 3. Payment rails
 
