@@ -1,7 +1,7 @@
 # Botswana (`bw`)
 
 > **Status:** 🔴 not started · 🟡 **researching** · 🟢 spec done · ✅ validators + adapters shipped
-> **Lead:** TBD
+> **Lead:** @0xClumzzy
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 

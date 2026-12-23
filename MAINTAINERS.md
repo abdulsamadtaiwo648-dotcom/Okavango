@@ -5,9 +5,9 @@
 | Lead maintainer (Owner) | @phensteve | Overall project |
 | Backup owner | @ccarrott | Overall project |
 | 🇳🇬 Nigeria lead | @phensteve | `countries/ng` |
-| 🇰🇪 Kenya lead | TBD | `countries/ke` |
+| 🇰🇪 Kenya lead | @Craggy-sense | `countries/ke` |
 | 🇿🇦 South Africa lead | @ccarrott | `countries/za` |
-| 🇧🇼 Botswana lead | TBD | `countries/bw` |
+| 🇧🇼 Botswana lead | @0xClumzzy | `countries/bw` |
 | 🇺🇬 Uganda lead | @coleRodneyMigisha | `countries/ug` |
 | 🇬🇭 Ghana lead | @1realbzy | `countries/gh` |
 
