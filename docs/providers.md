@@ -19,7 +19,7 @@ signup/live column. No provider below uses the words "solo developer" in its
 docs; conclusions rest on the documented sequence, and silent cases are marked
 as not confirmed.
 
-### KYC / ID verification providers
+### Nigeria KYC / ID verification providers
 
 | Provider | Countries covered | Nigeria ID types covered | Sandbox? | Solo-dev sandbox (no CAC)? | Signup / live gate | Docs |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ as not confirmed.
 | VerifyMe / QoreID | Nigeria and Kenya confirmed from current endpoint docs; Ghana announced at 2022 launch but no current Ghana endpoint page found — unconfirmed | NIN, NIN by phone number, vNIN, BVN (Boolean/Basic/Premium, via NIBSS iGree consent), driver's licence, voter's card, TIN, CAC; passport in face-match/liveness and product codes, plain passport lookup row absent from availability table | Yes — test environment with unlimited test wallet, separate test/live keys per collection | **Yes for testing, explicit:** "You can test out the collection without having this [organization] information, but you can't go live until you have completed the organization details" | Account → collection/workflow → subscribe to API services; what "organization details" require for live (CAC?) not specified in docs checked | [Service availability](https://docs.qoreid.com/docs/our-service-availability); [vNIN](https://docs.qoreid.com/docs/vnin); [Account setup](https://docs.qoreid.com/docs/getting-started-account-setup) |
 | Youverify | KYC endpoints for NG, ZA, KE, GH, CI plus global ID validation; document capture in 119 countries/territories | BVN (incl. premium), NIN, driver's licence, phone number, NIN-by-phone, individual Tax ID, bank account verification; onboarding guide also lists passport and PVC, absent from coverage table — inconsistency to confirm. vNIN not found | Yes — isolated `api.sandbox.youverify.co`, synthetic data, never billed, published synthetic test IDs | **Yes, explicit:** free workspace signup with email confirmation gives sandbox key; "Until you activate, you can keep testing in the sandbox" | Live business activation needs business name, registration number (RC or BN), TIN, incorporation documents, director/UBO ID documents, wallet funding, compliance review | [Coverage](https://doc.youverify.co/resources/coverage); [Quickstart](https://doc.youverify.co/get-started/quickstart); [Activate business account](https://doc.youverify.co/how-to/activate-business-account) |
 
-### Payment / payout providers
+### Nigeria Payment / payout providers
 
 Rails below are what each provider documents for Nigeria. Bank-transfer and
 virtual-account products move money account-to-account over Nigeria's instant
@@ -48,7 +48,7 @@ attributed to each provider here.
 | Paystack | Developer docs: Nigeria, Ghana, South Africa, Kenya, Côte d'Ivoire (support index also lists Egypt for registered businesses — re-confirm) | Card, dedicated virtual accounts, pay with transfer, bank accounts, USSD, direct debit, Apple Pay; payouts/transfers to Nigerian bank accounts — **but Transfers is only for registered businesses**, so Starter merchants cannot use live payouts. QR for Nigeria: official pages conflict — do not claim without confirmation | Yes — "You'll be in test mode once you create your Paystack Business account" | **Yes** — test mode on signup; live collections also possible unregistered via Starter | Starter (Nigeria): government ID, BVN, personal bank account, owner info with matching names. Registered: CAC documents by type, TIN, proof of address, director BVN consent via NIBSS iGree | [Payment channels](https://paystack.com/docs/v2/payments/channels); [Test mode / activation](https://support.paystack.com/en/articles/2125506); [Compliance requirements](https://support.paystack.com/en/articles/2123970) |
 | Squad (HabariPay / GTBank) | Docs centre on Nigeria; no merchant-country list beyond Nigeria found | Card, transfer, USSD, bank debit via payment modal; virtual accounts (dedicated GTBank/NUBAN; dynamic virtual accounts restricted to selected businesses on request), payment links, direct debit mandates; Transfer API payouts to Nigerian beneficiaries. QR not listed | Yes — separate sandbox account, keys from merchant settings (API & Webhook tab) | **Yes** — "No documents are required to create your Squad account"; usable even if not a registered business (virtual account/USSD/settlement need KYC) | KYC: BVN and/or NIN, CAC documents only if registered; settlement bank account added during KYC | [Docs](https://docs.squadco.com/); [Virtual accounts](https://docs.squadco.com/Virtual-accounts/virtual-account/); [FAQ](https://squadco.com/support/faq/?category=GUAWF) |
 
-### Notes
+### Nigeria Notes
 
 - **Sandbox ≠ live.** For KYC providers, sandbox responses are mock/sample
   data; live registry checks (NIN/BVN etc.) always sit behind business
@@ -66,7 +66,7 @@ attributed to each provider here.
   Internal inconsistencies found during research are flagged in the tables
   rather than smoothed over.
 
-### Open questions
+### Nigeria Open questions
 
 - Smile ID: exact Nigeria ID-number list (the unnamed fifth type; vNIN?
   Tax ID?), and whether sandbox keys issue before business verification.
@@ -93,7 +93,7 @@ stricter gate — see the signup/live column. No provider below uses the
 words "solo developer" in its docs; conclusions rest on the documented
 sequence, and silent cases are marked as not confirmed.
 
-### KYC / ID verification providers
+### Kenya KYC / ID verification providers
 
 | Provider | Countries covered | Kenya ID types covered | Sandbox? | Solo-dev sandbox (no registered business)? | Signup / live gate | Docs |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ sequence, and silent cases are marked as not confirmed.
 | Smile ID | Onboarding/compliance in 52 African countries; document verification in 220 countries per Kenya page (onboarding page says 226 — provider's own pages disagree) | Access to 3 API authorities (IPRS, eCitizen, BRS); "up to 8 ID documents including National IDs, Alien IDs, Driver's License, Passports, etc"; "up to 5 ID numbers including National ID Number, KRA PIN, Alien Card Number, Passport Number, etc" — the "etc" remainder is not named. Supported-documents list for Kenya: identity cards, passport, driver's licence, alien identity card, resident ID, KRA PIN, uniformed services ID card, travel documents. Phone verification for Kenya not stated on pages checked | Yes per official SDK docs — sandbox is the default environment (`testapi.smileidentity.com` vs production), test identities only. Caveat: sandbox page on the docs site itself could not be opened in this pass | **Not confirmed — official docs silent.** No page checked states whether sandbox/partner access issues before business verification; SDK docs only say a partner ID + API key are needed | Sales/demo-led on pages checked; documented signup or live-approval criteria not found | [Kenya](https://smile.id/countries/kenya); [Supported documents](https://smile.id/supported-documents); [Countries](https://smile.id/countries); [Onboarding](https://smile.id/onboarding) |
 | Youverify | KYC endpoints for NG, ZA, KE, GH, CI plus global ID validation; document capture in 119 countries/territories | National ID, alien ID, international passport, driver's licence, identity number, Tax PIN, KRA PIN, phone number, address, plate number, bank account verification, credit history, employment history. Document Capture for Kenya is narrower: ID card and passport only | Yes — isolated `api.sandbox.youverify.co`, synthetic data, never billed, separate keys | **Yes, by documented sequence:** free workspace signup with email confirmation gives a sandbox key, no business documents mentioned for sandbox; unregistered-individual eligibility not stated explicitly | Free workspace → sandbox keys; live business activation needs business name, registration number, TIN, incorporation documents, director/UBO ID documents, wallet funding, compliance review | [Coverage](https://doc.youverify.co/resources/coverage); [Quickstart](https://doc.youverify.co/get-started/quickstart); [Activate business account](https://doc.youverify.co/how-to/activate-business-account) |
 
-### Payment / payout providers
+### Kenya Payment / payout providers
 
 Rails below are what each provider documents for Kenya. M-Pesa is the
 dominant rail; where a provider documents only "M-Pesa" without naming
@@ -119,7 +119,7 @@ STK Push, that gap is flagged rather than assumed.
 | Paystack | CI, EG, GH, KE, NG, ZA per compliance pages; Kenya merchant onboarding confirmed | Cards; mobile money — Airtel Money wallet; M-Pesa — STK push, pay later to Paystack's paybill, or pay from an M-Pesa till; PesaLink bank transfer; Apple Pay, Google Pay. Settlement to bank account or M-Pesa wallet T+2. Transfers to M-Pesa wallet/paybill/till and bank account — **but Starter businesses cannot access Transfers** (registered only) | Yes — "You'll be in test mode once you create your Paystack Business account" | **Yes, explicit:** Starter Business is for merchants "yet to register their businesses"; Kenya Starter collection limit KES 600,000, then upgrade to Registered | Kenya Starter live: National ID or valid passport + personal bank account or personal mobile money number, names must match (no KRA PIN listed). Sole proprietorship/registered add registration certificate, KRA PIN, CR-12 for companies, matching bank account | [Kenya payment channels](https://paystack.com/docs/v2/ke/payments/channels); [Kenya pricing](https://paystack.com/ke/pricing); [Test mode / activation](https://support.paystack.com/en/articles/2125506); [Compliance requirements](https://support.paystack.com/en/articles/2128898) |
 | Pesapal | KE, TZ, UG, RW, ZM per official page dated 1 Oct 2026 | API 3.0 hosted checkout/iframe for mobile money and card payments; developer example is KES with M-Pesa. M-Pesa till QR scan-to-pay in Kenya (POS). Direct STK Push API **not confirmed**; Airtel Money in Kenya **not confirmed** in pages checked. Bulk payouts via separate Openfloat product (M-Pesa and bank); API 3.0 payout endpoint not confirmed | Yes — sandbox available with shared sandbox keys and a quickstart to a completed test payment | **Yes, explicit for sandbox:** "No account needed" to start testing with shared sandbox keys. This does not confirm live access without a business | Live keys issued when a Pesapal **business account** is opened. Kenya sole proprietor KYC: ID/passport, certificate of registration, KRA PIN, cancelled cheque/bank letter/statement, sector certificates where applicable, active online link for e-commerce | [Developer portal](https://developer.pesapal.com/); [Required documents](https://www.pesapal.com/blog/what-documents-are-required-for-setting-up-a-pesapal-account); [Openfloat](https://www.pesapal.com/business/openfloat) |
 
-### Notes
+### Kenya Notes
 
 - **Sandbox ≠ live.** For KYC providers, sandbox responses are
   mock/sample data; live registry checks (IPRS/NRB etc.) always sit
@@ -141,7 +141,7 @@ STK Push, that gap is flagged rather than assumed.
   sandbox pages, Flutterwave Kenya rails table vs Help Centre) are
   flagged in the tables rather than smoothed over.
 
-### Open questions
+### Kenya Open questions
 
 - Smile ID: whether sandbox/partner access issues before business
   verification, the unnamed remainder of its Kenya ID list, and phone
