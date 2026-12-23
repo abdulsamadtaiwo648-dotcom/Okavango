@@ -1,11 +1,12 @@
 # Botswana (`bw`)
 
-> **Status:** 🔴 **not started** · 🟡 researching · 🟢 spec done · ✅ validators + adapters shipped
+> **Status:** 🔴 not started · 🟡 **researching** · 🟢 spec done · ✅ validators + adapters shipped
 > **Lead:** TBD
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 
 ## 1. ID TYPE
+
 | ID type | Issuer | Format | Checksum | Sources |
 |---|---|---|---|---|
 | Omang (national ID) | Dept. of Civil and National Registration | 9 digits; 5th digit: 1 = male, 2 = female | None found publicly | [Issuer](https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Botswana.html), [Format](https://www.ciheb.org/media/som/microsites/ciheb/data-resources/docs/CBS-SOP_Data-Extraction_v1.0_2021.10.01.pdf) |
