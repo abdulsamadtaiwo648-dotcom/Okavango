@@ -149,7 +149,7 @@ Most systems save a request so they can retry it, and keep a table that says who
 
 **What would change this:** the group's own experience. We have not asked, and a language people know well can matter more than anything on this page.
 
-**To make the choice easier to undo:** keep each country's ID rules in data files such as JSON, and test the running service against the API contract. Then another language could take over later. We have not tested this part.
+**To make the choice easier to undo:** keep each country's ID rules in data files such as JSON, and test the running service against the API contract. Then another language could take over later. We have not tested this part. In those rules, write `[0-9]` and not `\d`: in FastAPI, `\d` also accepts digits from other scripts, such as Arabic ones (*Tested*).
 
 **If the group is split:** build one fuller mock service in each of the top two, with fake data only, and compare the effort, tests and deployment.
 

@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 class VerificationRequest(BaseModel):
     country: Literal["ZA"]
     id_type: Literal["NATIONAL_ID"]
-    id_number: Annotated[str, Field(pattern=r"^\d{13}$")]
+    id_number: Annotated[str, Field(pattern=r"^[0-9]{13}$")]
     reference: Annotated[str, Field(min_length=1, max_length=100)]
 class Accepted(BaseModel):
     status: Literal["pending"]
