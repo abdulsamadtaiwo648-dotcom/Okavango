@@ -5,7 +5,7 @@
 
 Every fact on this page needs a source link. Unsourced lines get the `needs-source` label.
 
-Sources were checked on 2026-12-21. The tax authority spec, passport zone, asylum file number, temporary certificate and section 4 were checked on 2026-12-22. PayInc's 2025 report did not open for our script, so we read its text in a search engine's copy. Please check it in a browser.
+Sources were checked on 2026-12-21. The tax authority spec, passport zone, asylum file number, temporary certificate and section 4 were checked on 2026-12-22. PayInc's 2025 report no longer opened on its own site on 2026-12-23, so we link the Internet Archive's copy from 2026-05-19 and checked the text there.
 
 ## 1. ID types
 
@@ -177,7 +177,7 @@ This is a sourced overview, not legal advice. Section numbers are from [POPIA][p
 [nps-report]: https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/regulation-oversight-and-supervision/regulatory-and-oversight-reports/NPS%20Regulatory%20and%20Oversight%20Report%202025-2026.pdf
 [popia-regs]: https://www.justice.gov.za/legislation/notices/2025/20250417-gg52523gon6126-POPIA-Regulations-Amendment.pdf
 [refugee-regs]: https://www.gov.za/sites/default/files/gcis_document/202001/42932rg11024gon1707.pdf
-[payinc-2025]: https://businessreports.payinc.co.za/pdf/PayInc_Business_Report_2025.pdf
+[payinc-2025]: https://web.archive.org/web/20260519182007/https://businessreports.payinc.co.za/pdf/PayInc_Business_Report_2025.pdf
 [pasa-2025]: https://pasa.org.za/wp-content/uploads/2026/06/PASA-Annual-Integrated-Report-2025.pdf
 [sarb-tcib]: https://www.resbank.co.za/en/home/publications/publication-detail-pages/speeches/speeches-by-governors/2026/kganyago-payments-conference
 [cma-directive]: https://www.gov.za/sites/default/files/gcis_document/202504/52435gon3106.pdf
