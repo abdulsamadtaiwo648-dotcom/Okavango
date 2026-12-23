@@ -9,6 +9,7 @@
 | 🇿🇦 South Africa lead | @ccarrott | `countries/za` |
 | 🇧🇼 Botswana lead | TBD | `countries/bw` |
 | 🇺🇬 Uganda lead | TBD | `countries/ug` |
+| 🇬🇭 Ghana lead | @1realbzy | `countries/gh` |
 
 ## Responsibilities
 
