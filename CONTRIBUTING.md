@@ -76,6 +76,24 @@ chore: add lint workflow
 
 Anything stating a fact about a country (an ID format, a regulator rule, a provider's API) **must link a source**, ideally the official issuer, regulator or provider documentation. Unsourced claims won't be merged. If sources disagree, say so in the PR.
 
+## Adding a country to `docs/providers.md`
+
+Add the new country at the end of the file, using the headings below. Put the country's name in every heading, because the Markdown check fails if two headings in a file are the same.
+
+```markdown
+## <Country> (`<code>`)
+
+### <Country> KYC / ID verification providers
+
+### <Country> Payment / payout providers
+
+### <Country> Notes
+
+### <Country> Open questions
+```
+
+Replace `<Country>` with the country's name and `<code>` with its two-letter code, the same one used for its folder in `countries/`.
+
 ## Data and secrets: hard rules
 
 These get a PR closed immediately:
